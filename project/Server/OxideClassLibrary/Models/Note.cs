@@ -8,7 +8,7 @@ public partial class Note
 
     public string Content { get; set; } = null!;
 
-    public Guid CategoryId { get; set; }
+    public Guid? CategoryId { get; set; }
 
     public bool IsCommented { get; set; }
 

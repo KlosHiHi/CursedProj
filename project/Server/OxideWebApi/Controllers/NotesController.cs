@@ -1,7 +1,5 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OxideClassLibrary.DTOs;
-using OxideClassLibrary.Models;
 using OxideWebApi.Services;
 
 [Route("api/[controller]")]
@@ -11,104 +9,154 @@ public class NotesController(INotesService service) : ControllerBase
     private readonly INotesService _notesService = service;
 
     //[Authorize]
-    [HttpGet("Active/{id}")]
-    public async Task<ActionResult<IEnumerable<NoteDto>>> GetActiveNotes(Guid id)
+    [HttpGet("Active/userid={userid}")]
+    public async Task<ActionResult<IEnumerable<NoteDto>>> GetActiveNotes(Guid? userid)
     {
-        var activeNotes = await _notesService.GetActiveNotesAsync(id);
+        var activeNotes = await _notesService.GetActiveNotesAsync(userid);
 
         return Ok(activeNotes);
     }
 
     //[Authorize]
-    [HttpGet("Archive/{id}")]
-    public async Task<ActionResult<IEnumerable<NoteDto>>> GetArchiveNotes(Guid id)
+    [HttpGet("Archive/userid={userid}")]
+    public async Task<ActionResult<IEnumerable<NoteDto>>> GetArchiveNotes(Guid? userid)
     {
-        var archiveNotes = await _notesService.GetArchiveNotesAsync(id);
+        var archiveNotes = await _notesService.GetArchiveNotesAsync(userid);
 
         return Ok(archiveNotes);
     }
 
     //[Authorize]
-    [HttpGet("Trash/{id}")]
-    public async Task<ActionResult<IEnumerable<NoteDto>>> GetTrashNotes(Guid id)
+    [HttpGet("Trash/userid={userid}")]
+    public async Task<ActionResult<IEnumerable<NoteDto>>> GetTrashNotes(Guid? userid)
     {
-        var trashNotes = await _notesService.GetTrashNotesAsync(id);
+        var trashNotes = await _notesService.GetTrashNotesAsync(userid);
 
         return Ok(trashNotes);
     }
 
     //[Authorize]
-    [HttpGet("{noteid}")]
-    public async Task<ActionResult<Note>> GetNote(Guid noteid)
+    [HttpGet("userid={userid}&noteid={noteid}")]
+    public async Task<ActionResult<NoteDto>> GetNote(Guid? userid, Guid? noteid)
     {
-        var note = await _notesService.GetNoteAsync(noteid);
+        var note = await _notesService.GetNoteAsync(userid, noteid);
 
         return note is null ? NotFound() : Ok(note);
     }
 
     //[Authorize]
-    [HttpPut("{noteid}")]
-    public async Task<IActionResult> PutNote(Guid? noteid, Note note)
+    [HttpPut("Title/noteid={noteid}")]
+    public async Task<IActionResult> PutNoteTitle(Guid? noteid, [FromBody] string title)
     {
-        var result = await _notesService.PutNoteAsync(noteid, note);
+        var result = await _notesService.PutNoteAsync(noteid, title, NoteChangeType.Title);
 
-        if (result is null)
-            return NotFound();
+        return ProcessResponce(result);
+    }
 
-        return result.Value ? NoContent() : BadRequest();
+    //[Authorize]
+    [HttpPut("Content/noteid={noteid}")]
+    public async Task<IActionResult> PutNoteContent(Guid? noteid, [FromBody] string jsonContent)
+    {
+        var result = await _notesService.PutNoteAsync(noteid, jsonContent, NoteChangeType.Content);
+
+        return ProcessResponce(result);
+    }
+
+    //[Authorize]
+    [HttpDelete("ClearUsers/noteid={noteid}&type={type}")]
+    public async Task<IActionResult> ClearNoteUsers(Guid? noteid, string type)
+    {
+        var result = await _notesService.ClearUserList(noteid, type);
+
+        return ProcessResponce(result);
+    }
+
+    //[Authorize]
+    [HttpDelete("ClearCategory/noteid={noteid}")]
+    public async Task<IActionResult> ClearNoteCategory(Guid? noteid)
+    {
+        var result = await _notesService.ChangeNoteCategoryAsync(noteid, null, true);
+
+        return ProcessResponce(result);
+    }
+
+    //[Authorize]
+    [HttpPut("ChangeCategory/noteid={noteid}/newCategory={categoryid}")]
+    public async Task<IActionResult> ChangeNoteCategory(Guid? noteid, Guid? categoryid)
+    {
+        var result = await _notesService.ChangeNoteCategoryAsync(noteid, categoryid, false);
+
+        return ProcessResponce(result);
+    }
+
+    //[Authorize]
+    [HttpPut("SetComment/noteid={noteid}")]
+    public async Task<IActionResult> ChangeNoteComment(Guid? noteid)
+    {
+        var result = await _notesService.ChangeNoteState(noteid, NoteState.ChangeComment);
+
+        return ProcessResponce(result);
+    }
+
+    //[Authorize]
+    [HttpPut("ChangeRole/userid={userid}&noteid={noteid}&newRole={newRole}")]
+    public async Task<IActionResult> ChangeRoleNoteUser(Guid userid, Guid noteid, string newRole)
+    {
+        var result = await _notesService.ChangeRoleAsync(userid, noteid, newRole);
+
+        return ProcessResponce(result);
     }
 
     //[Authorize]
     [HttpPost]
-    public async Task<ActionResult<Note>> PostNote(Note note)
+    public async Task<ActionResult<NoteDto>> PostNote([FromBody] NewNote newNote)
     {
-        await _notesService.PostNoteAsync(note);
+        var note = await _notesService.PostNoteAsync(newNote);
 
-        return CreatedAtAction(nameof(_notesService.GetNoteAsync), new { noteid = note.NoteId }, note);
+        if (note is null)
+            return BadRequest();
+
+        return Created();
     }
 
     //[Authorize]
-    [HttpDelete("Archive/{noteid}")]
+    [HttpPut("Archive/noteid={noteid}")]
     public async Task<IActionResult> ArchiveNote(Guid? noteid)
     {
-        var result = await _notesService.ArchiveNoteAsync(noteid);
+        var result = await _notesService.ChangeNoteState(noteid, NoteState.Archive);
 
-        if (result is null)
-            return NotFound();
-
-        return result.Value ? NoContent() : BadRequest();
+        return ProcessResponce(result);
     }
 
     //[Authorize]
-    [HttpDelete("Trash/{noteid}")]
+    [HttpDelete("Trash/noteid={noteid}")]
     public async Task<IActionResult> TrashNote(Guid? noteid)
     {
-        var result = await _notesService.TrashNoteAsync(noteid);
+        var result = await _notesService.ChangeNoteState(noteid, NoteState.Trash);
 
-        if (result is null)
-            return NotFound();
-
-        return result.Value ? NoContent() : BadRequest();
+        return ProcessResponce(result);
     }
 
     //[Authorize]
-    [HttpPost("Return/{noteid}")]
+    [HttpPut("Return/noteid={noteid}")]
     public async Task<IActionResult> ReturnNote(Guid? noteid)
     {
-        var result = await _notesService.ReturnNoteAsync(noteid);
+        var result = await _notesService.ChangeNoteState(noteid, NoteState.Activate);
 
-        if (result is null)
-            return NotFound();
-
-        return result.Value ? NoContent() : BadRequest();
+        return ProcessResponce(result);
     }
 
     //[Authorize]
-    [HttpDelete("{noteid}")]
+    [HttpDelete("noteid={noteid}")]
     public async Task<IActionResult> DeleteNote(Guid? noteid)
     {
         var result = await _notesService.DeleteNoteAsync(noteid);
 
+        return ProcessResponce(result);
+    }
+
+    private IActionResult ProcessResponce(bool? result)
+    {
         if (result is null)
             return NotFound();
 
