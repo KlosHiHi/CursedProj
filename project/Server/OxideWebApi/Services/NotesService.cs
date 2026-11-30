@@ -278,7 +278,7 @@ namespace OxideWebApi.Services
             {
                 NoteId = new Guid(),
                 Title = newNote.Title,
-                Content = String.Empty,
+                Content = "{}",
                 CategoryId = newNote.CategoryId ?? null,
                 CreationTime = DateTime.UtcNow,
                 LastChangeTime = DateTime.UtcNow,
@@ -294,6 +294,7 @@ namespace OxideWebApi.Services
                 {
                     UserId = newNote.UserId,
                     NoteId = note.NoteId,
+                    Role = _ownerRole,
                 };
 
                 _context.UserNotes.Add(userNote);
@@ -310,19 +311,20 @@ namespace OxideWebApi.Services
 
         public async Task<bool?> ChangeRoleAsync(Guid? userid, Guid? noteid, string? newRole)
         {
-            var userNote = await _context.UserNotes.Include(un => un.Note)
+            var userNote = await _context.UserNotes
+                .Include(un => un.Note)
                 .FirstOrDefaultAsync(un => un.UserId == userid && un.NoteId == noteid);
+
+            var role = newRole switch
+            {
+                "owner" => _ownerRole,
+                "admin" => _adminRole,
+                "viewer" => _viewerRole,
+                _ => throw new InvalidDataException()
+            };
 
             try
             {
-                var role = newRole switch
-                {
-                    "owner" => _ownerRole,
-                    "admin" => _adminRole,
-                    "viewer" => _viewerRole,
-                    _ => throw new InvalidDataException()
-                };
-
                 if (userNote is null)
                 {
                     var newUserNote = new UserNote()
@@ -344,21 +346,21 @@ namespace OxideWebApi.Services
 
                     if (newRole == _noneRoleName)
                         _context.UserNotes.Remove(userNote);
-                    else if (newRole == _ownerRoleName)
-                    {
-                        var oldOwner = await _context.UserNotes
-                            .FirstOrDefaultAsync(un => un.NoteId == noteid && un.Role == _ownerRole);
-
-                        if (oldOwner is null)
-                            return false;
-
-                        userNote.Note.CategoryId = null;
-                        oldOwner.Role = _adminRole;
-                    }
                     else
-                    {
                         userNote.Role = role;
-                    }
+                }
+
+                if (newRole == _ownerRoleName)
+                {
+                    var oldOwner = await _context.UserNotes
+                        .Include(un => un.Note)
+                        .FirstOrDefaultAsync(un => un.NoteId == noteid && un.Role == _ownerRole);
+
+                    if (oldOwner is null)
+                        return false;
+
+                    oldOwner.Note.CategoryId = null;
+                    oldOwner.Role = _adminRole;
                 }
 
                 await _context.SaveChangesAsync();
@@ -440,11 +442,17 @@ namespace OxideWebApi.Services
             if (!note.IsDeleted)
                 return false;
 
-            _context.Notes.Remove(note);
+            var userNotes = await _context.UserNotes
+                .FirstOrDefaultAsync(un => un.NoteId == noteid);
 
             try
             {
+                _context.UserNotes.RemoveRange(userNotes!);
                 await _context.SaveChangesAsync();
+
+                _context.Notes.Remove(note);
+                await _context.SaveChangesAsync();
+
                 return true;
             }
             catch (Exception ex)

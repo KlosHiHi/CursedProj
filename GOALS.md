@@ -2,8 +2,8 @@
 * <span style="color:green"> ~~Титульный лист~~ </span>
 * <span style="color:green"> ~~Лист задания~~ </span>
 * <span style="color:green"> ~~Содержание~~ </span>
-* <span style="color:yellow"> Перечень сокращений и обозначений </span>
-* <span style="color:yellow"> Введение </span>
+* <span style="color:orange"> Перечень сокращений и обозначений </span>
+* <span style="color:orange"> Введение </span>
 * <span style="color:green"> 1 Анализ и разработка требований (3/3)</span>
     * <span style="color:green"> ~~1.1 Назначение и область применения~~ </span>
     * <span style="color:green"> ~~1.2 Постановка задачи~~ </span>
@@ -19,8 +19,10 @@
 * <span style="color:orange"> 4 Тестирование и отладка программного обеспечения </span>
     * <span style="color:orange"> 4.1 Структурное тестирование</span>
     * <span style="color:orange"> 4.2 Функциональное тестирование</span>
-* <span style="color:yellow"> 5 Инструкция по эксплуатации программного обеспечения </span>
-* <span style="color:yellow"> Заключение</span>
+* <span style="color:orange"> 5 Инструкция по эксплуатации программного обеспечения </span>
+    * <span style="color:orange"> 5.1 Установка программного обеспечения </span>
+    * <span style="color:orange"> 5.2 Инструкция по работе </span>
+* <span style="color:orange"> Заключение</span>
 * <span style="color:green"> ~~Список использованных источников~~ </span>
 
 ## Задачи
