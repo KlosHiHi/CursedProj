@@ -10,6 +10,11 @@
 			 xmlns:i="using:Avalonia.Xaml.Interactivity"
 			 xmlns:ia="using:Avalonia.Xaml.Interactions.Core"
              >
+	<i:Interaction.Behaviors>
+		<ia:EventTriggerBehavior EventName="Loaded">
+			<ia:InvokeCommandAction Command="{Binding LoadUserNotesCommand}"/>
+		</ia:EventTriggerBehavior>
+	</i:Interaction.Behaviors>
 
 	<Design.DataContext>
 		<vm:NoteListViewModel/>

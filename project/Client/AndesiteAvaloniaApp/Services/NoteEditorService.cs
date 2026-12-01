@@ -1,10 +1,5 @@
-﻿using AndesiteAvaloniaApp.ViewModels;
-using Avalonia.Controls;
-using Microsoft.Extensions.DependencyInjection;
-using OxideClassLibrary.DTOs;
+﻿using OxideClassLibrary.DTOs;
 using System;
-using System.IO;
-using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace AndesiteAvaloniaApp.Services
@@ -29,7 +24,7 @@ namespace AndesiteAvaloniaApp.Services
         {
             Note = note;
             OnLoadEditor?.Invoke();
-        }        
+        }
 
         public async Task CloseEditorPage()
         {

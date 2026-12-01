@@ -30,7 +30,7 @@ namespace AndesiteAvaloniaApp.ViewModels
 
         private async void StartSession()
         {
-            if (true)//await CheckAuth()
+            if (await CheckAuth())
             {
                 CurrentPage = _menuView;
             }

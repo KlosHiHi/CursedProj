@@ -1,16 +1,21 @@
-﻿using AndesiteAvaloniaApp.Services;
+﻿using AndesiteAvaloniaApp.Options;
+using AndesiteAvaloniaApp.Services;
 using Avalonia.Controls;
 using Avalonia.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using OxideClassLibrary.DTOs;
+using OxideClassLibrary.Extensions;
 using System;
 using System.Collections.Generic;
-using System.Text.Json;
+using System.Diagnostics;
+using System.Linq;
+using System.Net.Http.Json;
+using System.Threading.Tasks;
 
 namespace AndesiteAvaloniaApp.ViewModels
 {
-    public class Rootobject
+    public class NoteJson
     {
         public string type { get; set; }
         public Content[] content { get; set; }
@@ -19,10 +24,10 @@ namespace AndesiteAvaloniaApp.ViewModels
     public class Content
     {
         public string type { get; set; }
-        public Content1[] content { get; set; }
+        public SubContent[] content { get; set; }
     }
 
-    public class Content1
+    public class SubContent
     {
         public string type { get; set; }
         public string text { get; set; }
@@ -30,10 +35,10 @@ namespace AndesiteAvaloniaApp.ViewModels
 
     public class PresentNote
     {
-        public Guid Id { get; set; }
+        public Guid NoteId { get; set; }
         public string Title { get; set; } = null!;
         public string Content { get; set; } = null!;
-        public Guid CategoryId { get; set; }
+        public Guid? CategoryId { get; set; }
         public bool IsMerge { get; set; }
     }
 
@@ -41,59 +46,61 @@ namespace AndesiteAvaloniaApp.ViewModels
     {
         private readonly INoteEditorService _noteEditorService = service;
 
-
         [ObservableProperty]
-        private List<PresentNote> _notes =
-        [
-            new() { Id = new Guid(), Title = "Список покупок", Content = "Молоко, хлеб, яйца, сыр, помидоры", IsMerge = false, CategoryId = new Guid() },
-            new() { Id = new Guid(), Title = "Встреча с командой", Content = "Обсудить спринт, задачи на неделю и блокеры", IsMerge = true, CategoryId = new Guid()  },
-            new() { Id = new Guid(), Title = "Идеи для проекта", Content = "Тёмная тема, экспорт в PDF, офлайн-режим", IsMerge = false, CategoryId = new Guid() },
-            new() { Id = new Guid(), Title = "Книги к прочтению", Content = "Чистый код, Рефакторинг, Паттерны проектирования", IsMerge = false, CategoryId = new Guid() },
-            new() { Id = new Guid(),  Title = "План тренировки", Content = "Разминка 10 мин, кардио 20 мин, силовые 15 мин", IsMerge = false, CategoryId = new Guid()  },
-            new() { Id = new Guid(),  Title = "Список покупок", Content = "Молоко, хлеб, яйца, сыр, помидоры", IsMerge = false, CategoryId = new Guid() },
-            new() { Id = new Guid(),  Title = "Встреча с командой", Content = "Обсудить спринт, задачи на неделю и блокеры", IsMerge = true, CategoryId = new Guid()  },
-            new() { Id = new Guid(),  Title = "Идеи для проекта", Content = "Тёмная тема, экспорт в PDF, офлайн-режим", IsMerge = false, CategoryId = new Guid() },
-            new() { Id = new Guid(),  Title = "Книги к прочтению", Content = "Чистый код, Рефакторинг, Паттерны проектирования", IsMerge = false, CategoryId = new Guid() },
-            new() { Id = new Guid(),  Title = "План тренировки", Content = "Разминка 10 мин, кардио 20 мин, силовые 15 мин", IsMerge = false, CategoryId = new Guid()  },
-            new() { Id = new Guid(),  Title = "Список покупок", Content = "Молоко, хлеб, яйца, сыр, помидоры", IsMerge = false, CategoryId = new Guid() },
-            new() { Id = new Guid(),  Title = "Встреча с командой", Content = "Обсудить спринт, задачи на неделю и блокеры", IsMerge = false, CategoryId = new Guid()  },
-            new() { Id = new Guid(),  Title = "Идеи для проекта", Content = "Тёмная тема, экспорт в PDF, офлайн-режим", IsMerge = false },
-            new() { Id = new Guid(),  Title = "Книги к прочтению", Content = "Чистый код, Рефакторинг, Паттерны проектирования", IsMerge = false, CategoryId = new Guid() },
-            new() { Id = new Guid(),  Title = "План тренировки", Content = "Разминка 10 мин, кардио 20 мин, силовые 15 мин", IsMerge = false, CategoryId = new Guid()  },
-        ];
+        private List<PresentNote> _notes = [];
+
+        [RelayCommand]
+        private async Task LoadUserNotesAsync()
+        {
+            var userId = TokenStorage.Instance.GetId();
+            string url = $"Notes/Active/userid={userId}";
+
+            try
+            {
+                var response = await HttpClientOption.Client.GetFromJsonAsync<List<NoteDto>>(url)
+                    ?? throw new NotImplementedException();
+
+                var result = FormatData(response);
+
+                Notes = result;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[{ex.GetType()}] - {ex.Message}, {ex.Data}");
+            }
+        }
+
+        private List<PresentNote> FormatData(List<NoteDto> notesDto)
+        {
+            var presentNotes = notesDto.ToDtos();
+
+            return presentNotes.ToList()!;
+        }
 
         [RelayCommand]
         private void OpenNote(object? args)
         {
-            if (args is TappedEventArgs e)
+            try
             {
-                if (e.Source is Border border)
+                if (args is TappedEventArgs e)
                 {
-                    var selectNote = border.DataContext as PresentNote;
-
-                    var json = new Rootobject()
+                    if (e.Source is Border border)
                     {
-                        type = "doc",
-                        content = [
-                            new() {
-                                type = "paragraph",
-                                content = [
-                                    new() {
-                                        type = "text",
-                                        text = "тестовый"
-                                    }]
-                            }]
-                    };
+                        var selectNote = border.DataContext as PresentNote;
 
+                        var note = new NoteDto()
+                        {
+                            Title = selectNote!.Title,
+                            Content = selectNote.Content,
+                        };
 
-                    var note = new NoteDto()
-                    {
-                        Title = selectNote.Title,
-                        Content = JsonSerializer.Serialize(json)
-                    };
-
-                    _noteEditorService.OpenEditorPage(note);
+                        _noteEditorService.OpenEditorPage(note);
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[{ex.GetType()}] - {ex.Message}, {ex.Data}");
             }
         }
     }

@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Diagnostics;
+using System.IdentityModel.Tokens.Jwt;
 using System.IO;
+using System.Linq;
+using System.Security.Claims;
 
 namespace AndesiteAvaloniaApp
 {
@@ -26,6 +29,19 @@ namespace AndesiteAvaloniaApp
         private static readonly string _jwtTokenPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "Andesite", "settings.txt");
+
+        public string? GetId()
+        {
+            var jwtToken = new JwtSecurityTokenHandler().ReadJwtToken(_token);
+
+            var claims = jwtToken.Claims;
+            var userId = jwtToken.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+
+            if (userId is null)
+                return null;
+
+            return userId;
+        }
 
         public void Load()
         {

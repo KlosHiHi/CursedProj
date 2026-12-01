@@ -325,6 +325,19 @@ namespace OxideWebApi.Services
 
             try
             {
+                if (newRole == _ownerRoleName)
+                {
+                    var oldOwner = await _context.UserNotes
+                        .Include(un => un.Note)
+                        .FirstOrDefaultAsync(un => un.NoteId == noteid && un.Role == _ownerRole);
+
+                    if (oldOwner is null)
+                        return false;
+
+                    oldOwner.Note.CategoryId = null;
+                    oldOwner.Role = _adminRole;
+                }
+
                 if (userNote is null)
                 {
                     var newUserNote = new UserNote()
@@ -348,19 +361,6 @@ namespace OxideWebApi.Services
                         _context.UserNotes.Remove(userNote);
                     else
                         userNote.Role = role;
-                }
-
-                if (newRole == _ownerRoleName)
-                {
-                    var oldOwner = await _context.UserNotes
-                        .Include(un => un.Note)
-                        .FirstOrDefaultAsync(un => un.NoteId == noteid && un.Role == _ownerRole);
-
-                    if (oldOwner is null)
-                        return false;
-
-                    oldOwner.Note.CategoryId = null;
-                    oldOwner.Role = _adminRole;
                 }
 
                 await _context.SaveChangesAsync();
