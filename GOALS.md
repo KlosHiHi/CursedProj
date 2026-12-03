@@ -12,17 +12,17 @@
     * <span style="color:green"> ~~2.1 Макеты UI~~ </span>
     * <span style="color:green"> ~~2.2 Архитектура ПО~~ </span>
     * <span style="color:green"> ~~2.3 Проектирование БД~~</span>
-* <span style="color:orange"> 3 Разработка программного обеспечения (2\3) </span>
+* <span style="color:orange"> 3 Разработка программного обеспечения (2/3) </span>
     * <span style="color:orange"> 3.1 Разработка программных модулей</span>
     * <span style="color:green"> ~~3.2 Реализация интерфейса пользователя~~ </span>
     * <span style="color:green"> ~~3.3 Разграничение прав доступа пользователей~~ </span>
-* <span style="color:orange"> 4 Тестирование и отладка программного обеспечения </span>
+* <span style="color:orange"> 4 Тестирование и отладка программного обеспечения (0/2)</span>
     * <span style="color:orange"> 4.1 Структурное тестирование</span>
     * <span style="color:orange"> 4.2 Функциональное тестирование</span>
-* <span style="color:orange"> 5 Инструкция по эксплуатации программного обеспечения </span>
+* <span style="color:orange"> 5 Инструкция по эксплуатации программного обеспечения (0/2)</span>
     * <span style="color:orange"> 5.1 Установка программного обеспечения </span>
     * <span style="color:orange"> 5.2 Инструкция по работе </span>
-* <span style="color:orange"> Заключение</span>
+* <span style="color:green"> Заключение</span>
 * <span style="color:green"> ~~Список использованных источников~~ </span>
 
 ## Задачи

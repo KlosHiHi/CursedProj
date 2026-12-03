@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../Server/OxideClassLibrary/OxideClassLibrary.csproj" />
+  <Project Path="../Server/OxideWebApi/OxideWebApi.csproj" />
+  <Project Path="Testing.csproj" />
+</Solution>
