@@ -4,7 +4,6 @@ using OxideWebApi.Services;
 
 namespace Testing
 {
-
     public class UnitTestOxideDb
     {
         [Fact]
