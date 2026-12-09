@@ -3,7 +3,7 @@
 * <span style="color:green"> ~~Лист задания~~ </span>
 * <span style="color:green"> ~~Содержание~~ </span>
 * <span style="color:green"> Перечень сокращений и обозначений </span>
-* <span style="color:orange"> Введение </span>
+* <span style="color:green"> Введение </span>
 * <span style="color:green"> 1 Анализ и разработка требований (3/3)</span>
     * <span style="color:green"> ~~1.1 Назначение и область применения~~ </span>
     * <span style="color:green"> ~~1.2 Постановка задачи~~ </span>
@@ -26,10 +26,14 @@
 * <span style="color:green"> ~~Список использованных источников~~ </span>
 
 ## Задачи
-* <span style="color:orange"> Загрузка заметок и их отображения по типам </span>
+
 * <span style="color:orange"> Проверка наличия сети при запуске </span>
-* <span style="color:orange"> Дописать введение </span>
-* <span style="color:orange"> Написать пункт про тестирование </span>
+* <span style="color:orange"> Написать пункт 5.2 </span>
+* <span style="color:orange"> Сохранение изменений заметки <span>
+* <span style="color:orange"> Добавление заметки </span>
+* <span style="color:orange"> Добавление изображений </span>
+* <span style="color:orange"> Интерфейс профиля </span>
+* <span style="color:orange"> Интерфейс настройки </span>
 
 ## Проектирование 
 * <span style="color:green"> ~~Модель БД~~ </span>
