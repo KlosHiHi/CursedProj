@@ -37,7 +37,7 @@ namespace AndesiteAvaloniaApp.ViewModels
             OnLoadEditor += MenuViewModel_OnLoadEditor;
             OnCloseEditor += MenuViewModel_OnCloseEditor;
 
-            var noteEditorService = ServiceLocator.ServiceProvider.GetRequiredService<INoteEditorService>();
+            var noteEditorService = ServiceLocator.ServiceProvider.GetRequiredService<INoteNavigationService>();
             noteEditorService.OnLoadEditor = OnLoadEditor;
             noteEditorService.OnCloseEditor = OnCloseEditor;
         }

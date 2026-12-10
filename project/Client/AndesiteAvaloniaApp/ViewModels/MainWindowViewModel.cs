@@ -1,4 +1,5 @@
-﻿using AndesiteAvaloniaApp.Options;
+﻿using AndesiteAvaloniaApp.Helpers;
+using AndesiteAvaloniaApp.Options;
 using AndesiteAvaloniaApp.Services;
 using AndesiteAvaloniaApp.Views;
 using Avalonia.Controls;
@@ -30,6 +31,20 @@ namespace AndesiteAvaloniaApp.ViewModels
 
         private async void StartSession()
         {
+            bool hasInternet = await NetworkHelper.IsInternetAvailableAsync();
+
+            if (!hasInternet)
+            {
+                CurrentPage = null;
+                return;
+            }
+
+            if (!LocalNotesState.Instance.IsLocalNotesSaves())
+            {
+                CurrentPage = null;
+                return;
+            }
+
             if (await CheckAuth())
             {
                 CurrentPage = _menuView;

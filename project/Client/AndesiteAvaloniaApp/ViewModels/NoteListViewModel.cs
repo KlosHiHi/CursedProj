@@ -42,9 +42,9 @@ namespace AndesiteAvaloniaApp.ViewModels
         public bool IsMerge { get; set; }
     }
 
-    public partial class NoteListViewModel(INoteEditorService service) : ViewModelBase
+    public partial class NoteListViewModel(INoteNavigationService service) : ViewModelBase
     {
-        private readonly INoteEditorService _noteEditorService = service;
+        private readonly INoteNavigationService _noteNavigationService = service;
 
         [ObservableProperty]
         private List<PresentNote> _notes = [];
@@ -94,7 +94,7 @@ namespace AndesiteAvaloniaApp.ViewModels
                             Content = selectNote.Content,
                         };
 
-                        _noteEditorService.OpenEditorPage(note);
+                        _noteNavigationService.OpenEditorPage(note);
                     }
                 }
             }

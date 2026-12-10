@@ -1,7 +1,12 @@
-﻿using AndesiteAvaloniaApp.Services;
+﻿using AndesiteAvaloniaApp.Contexts;
+using AndesiteAvaloniaApp.Helpers;
+using AndesiteAvaloniaApp.Services;
 using AndesiteAvaloniaApp.ViewModels;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System;
+using System.IO;
+using System.Threading.Tasks;
 
 namespace AndesiteAvaloniaApp
 {
@@ -9,8 +14,10 @@ namespace AndesiteAvaloniaApp
     {
         public static IServiceProvider ServiceProvider { get; private set; }
 
-        public static void ConfigureServices()
+        public static async Task ConfigureServices()
         {
+            string dbPath = await SetUpLocalDb();
+
             var services = new ServiceCollection()
                 .AddScoped<LoginViewModel>()
                 .AddScoped<MenuViewModel>()
@@ -29,10 +36,26 @@ namespace AndesiteAvaloniaApp
 
                 .AddScoped<IAuthService, AuthService>()
                 .AddScoped<IEditProfileService, EditProfileService>()
-                .AddScoped<INoteEditorService, NoteEditorService>()
+                .AddScoped<INoteNavigationService, NoteNavigationService>()
+
+                .AddDbContextFactory<PotassiumDbContext>(options => options.UseSqlite($"Data Source={dbPath}"))
                 ;
 
             ServiceProvider = services.BuildServiceProvider();
+        }
+
+        private static async Task<string> SetUpLocalDb()
+        {
+            var appDatapath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            var appFolder = Path.Combine(appDatapath, "Andesite", "MyNotes");
+
+            Directory.CreateDirectory(appFolder);
+
+            var dbPath = Path.Combine(appFolder, "potassium.db");
+
+            var initializer = new DbInitializer(dbPath);
+            await initializer.InitializeAsync();
+            return dbPath;
         }
     }
 }

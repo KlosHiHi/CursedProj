@@ -27,13 +27,14 @@
 
 ## Задачи
 
-* <span style="color:orange"> Проверка наличия сети при запуске </span>
+* <span style="color:green"> Проверка наличия сети при запуске </span>
 * <span style="color:orange"> Написать пункт 5.2 </span>
 * <span style="color:orange"> Сохранение изменений заметки <span>
 * <span style="color:orange"> Добавление заметки </span>
 * <span style="color:orange"> Добавление изображений </span>
 * <span style="color:orange"> Интерфейс профиля </span>
 * <span style="color:orange"> Интерфейс настройки </span>
+* <span style="color:orange"> Сохранение не в файлике а в бд (+ шифрование) </span>
 
 ## Проектирование 
 * <span style="color:green"> ~~Модель БД~~ </span>

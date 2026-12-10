@@ -1,3 +1,4 @@
+using AndesiteAvaloniaApp.Helpers;
 using AndesiteAvaloniaApp.Services;
 using AndesiteAvaloniaApp.ViewModels;
 using AndesiteAvaloniaApp.Views;
@@ -19,6 +20,7 @@ namespace AndesiteAvaloniaApp
         {
             ServiceLocator.ConfigureServices();
             TokenStorage.Instance.Load();
+            LocalNotesState.Instance.Load();
 
             if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
             {

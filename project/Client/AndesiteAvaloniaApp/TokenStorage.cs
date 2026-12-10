@@ -28,7 +28,7 @@ namespace AndesiteAvaloniaApp
 
         private static readonly string _jwtTokenPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Andesite", "settings.txt");
+            "Andesite", "token.txt");
 
         public string? GetId()
         {
@@ -37,10 +37,9 @@ namespace AndesiteAvaloniaApp
             var claims = jwtToken.Claims;
             var userId = jwtToken.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
 
-            if (userId is null)
-                return null;
-
-            return userId;
+            return userId is null 
+                ? null 
+                : userId;
         }
 
         public void Load()

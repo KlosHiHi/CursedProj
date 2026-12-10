@@ -1,17 +1,22 @@
-﻿using AndesiteAvaloniaApp.Services;
+﻿using AndesiteAvaloniaApp.Options;
+using AndesiteAvaloniaApp.Services;
 using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using OxideClassLibrary.DTOs;
+using OxideClassLibrary.Models;
 using System;
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
+using System.Net.Http.Json;
 using System.Threading.Tasks;
 
 namespace AndesiteAvaloniaApp.ViewModels
 {
-    public partial class NoteRedactorViewModel(INoteEditorService service) : ViewModelBase
+    public partial class NoteRedactorViewModel(INoteNavigationService service) : ViewModelBase
     {
-        private readonly INoteEditorService _noteEditorService = service;
+        private readonly INoteNavigationService _noteNavigationService = service;
 
         [ObservableProperty]
         public NoteDto _currentNote = new();
@@ -26,7 +31,7 @@ namespace AndesiteAvaloniaApp.ViewModels
 
             webView.Navigate(new Uri(editorPath));
 
-            CurrentNote = _noteEditorService.Note!;
+            CurrentNote = _noteNavigationService.Note!;
 
             webView.NavigationCompleted += WebView_NavigationCompleted;
         }
@@ -49,12 +54,38 @@ namespace AndesiteAvaloniaApp.ViewModels
         [RelayCommand]
         private async Task CloseEditorWebAsync(NativeWebView webView)
         {
-            await _noteEditorService.CloseEditorPage();
+            await _noteNavigationService.CloseEditorPage();
 
             var content = await GetNoteContentAsync(webView);
 
             if (content != null)
                 CurrentNote.Content = content;
+
+            string url = $"Notes/Content/noteid={CurrentNote.NoteId}";
+
+            string jsonContent = CurrentNote.Content;
+
+            try
+            {
+                var response = await HttpClientOption.Client.PutAsJsonAsync(url, jsonContent)
+                    ?? throw new NotImplementedException();
+
+                switch (response.StatusCode)
+                {
+                    case System.Net.HttpStatusCode.NoContent:
+                        await MessageBoxService.ShowSimpleMessageBox("При сохранении произошла ошибка");
+                        break;
+                    case System.Net.HttpStatusCode.BadRequest:
+                        await MessageBoxService.ShowSimpleMessageBox("При сохранении произошла ошибка");
+                        break;
+                    case System.Net.HttpStatusCode.NotFound:
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[{ex.GetType()}] - {ex.Message}, {ex.Data}");
+            }
         }
     }
 }

@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 
 namespace AndesiteAvaloniaApp.Services
 {
-    public interface INoteEditorService
+    public interface INoteNavigationService
     {
         Action OnLoadEditor { get; set; }
         Action OnCloseEditor { get; set; }
@@ -14,7 +14,7 @@ namespace AndesiteAvaloniaApp.Services
         Task CloseEditorPage();
     }
 
-    public class NoteEditorService : INoteEditorService
+    public class NoteNavigationService : INoteNavigationService
     {
         public Action OnLoadEditor { get; set; } = null!;
         public Action OnCloseEditor { get; set; } = null!;

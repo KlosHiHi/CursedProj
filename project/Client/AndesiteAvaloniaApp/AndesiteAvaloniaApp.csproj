@@ -19,6 +19,11 @@
   <ItemGroup>
     <AvaloniaXaml Remove="Assets\Styles\Styles.axaml" />
   </ItemGroup>
+	
+	
+  <ItemGroup>
+    <None Remove="sqlite_script.sql" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.1.5" />
@@ -35,7 +40,12 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="MessageBox.Avalonia" Version="12.1.0" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.12" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.12" />
     <PackageReference Include="SkiaSharp" Version="4.155.0" />
     <PackageReference Include="Svg.Skia" Version="5.2.3" />
     <PackageReference Include="Tmds.DBus.Protocol" Version="0.95.2" />
@@ -46,6 +56,12 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Server\OxideClassLibrary\OxideClassLibrary.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="sqlite_script.sql">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </EmbeddedResource>
   </ItemGroup>
 
   <ItemGroup>
