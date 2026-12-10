@@ -14,25 +14,7 @@ using System.Net.Http.Json;
 using System.Threading.Tasks;
 
 namespace AndesiteAvaloniaApp.ViewModels
-{
-    public class NoteJson
-    {
-        public string type { get; set; }
-        public Content[] content { get; set; }
-    }
-
-    public class Content
-    {
-        public string type { get; set; }
-        public SubContent[] content { get; set; }
-    }
-
-    public class SubContent
-    {
-        public string type { get; set; }
-        public string text { get; set; }
-    }
-
+{    
     public class PresentNote
     {
         public Guid NoteId { get; set; }
@@ -90,7 +72,8 @@ namespace AndesiteAvaloniaApp.ViewModels
 
                         var note = new NoteDto()
                         {
-                            Title = selectNote!.Title,
+                            NoteId = selectNote!.NoteId,
+                            Title = selectNote.Title,
                             Content = selectNote.Content,
                         };
 

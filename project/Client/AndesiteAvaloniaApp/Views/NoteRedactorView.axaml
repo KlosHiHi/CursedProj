@@ -36,7 +36,12 @@
             <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/info.svg" Width="30" Height="30"/>
         </Button>
 
-        <TextBox Text="{Binding CurrentNote.Title}" PlaceholderText="Название..." Grid.Column="1" Margin="5" VerticalContentAlignment="Center"/>
+		<TextBox Text="{Binding CurrentNote.Title}" PlaceholderText="Название..." Grid.Column="1" Margin="5" VerticalContentAlignment="Center">
+			<TextBox.InnerRightContent>
+				<Button Content="✔" Command="{Binding ChangeNoteTitleCommand}"
+						Background="Transparent" BorderThickness="0" Padding="4" />
+			</TextBox.InnerRightContent>
+		</TextBox>
 
         <Button HorizontalAlignment="Right" VerticalAlignment="Center" Grid.Column="2" Margin="3"
                 Command="{Binding CloseEditorWebCommand}" CommandParameter="{Binding #EditorWebView}" Width="30" Height="30">
