@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.DependencyInjection;
 using System;
+using System.Threading.Tasks;
 
 namespace AndesiteAvaloniaApp.ViewModels
 {
@@ -42,14 +43,16 @@ namespace AndesiteAvaloniaApp.ViewModels
             noteEditorService.OnCloseEditor = OnCloseEditor;
         }
 
-        private void MenuViewModel_OnCloseEditor()
+        [RelayCommand]
+        private async Task SearchNote(string searchTitle)
         {
-            WorkPage = ServiceLocator.ServiceProvider.GetRequiredService<NoteListViewModel>();
+
         }
 
-        private void MenuViewModel_OnLoadEditor()
+        [RelayCommand]
+        private async Task SelectNoteCategory(object selectedCategory)
         {
-            WorkPage = ServiceLocator.ServiceProvider.GetRequiredService<NoteRedactorViewModel>();
+
         }
 
         [RelayCommand]
@@ -83,6 +86,16 @@ namespace AndesiteAvaloniaApp.ViewModels
             IsOpen = false;
             IsMainPageOpen = true;
             WorkPage = ServiceLocator.ServiceProvider.GetRequiredService<NoteListViewModel>();
+        }
+
+        private void MenuViewModel_OnCloseEditor()
+        {
+            WorkPage = ServiceLocator.ServiceProvider.GetRequiredService<NoteListViewModel>();
+        }
+
+        private void MenuViewModel_OnLoadEditor()
+        {
+            WorkPage = ServiceLocator.ServiceProvider.GetRequiredService<NoteRedactorViewModel>();
         }
     }
 }

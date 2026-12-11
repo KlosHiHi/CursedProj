@@ -34,7 +34,7 @@
 							  </ia:EventTriggerBehavior>
 						  </i:Interaction.Behaviors>
 					  
-						  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/info.svg"/>
+						  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/person.svg"/>
 						  <TextBlock Text="Профиль" IsVisible="{Binding IsOpen}"/>
 					  </StackPanel>
 
@@ -46,7 +46,7 @@
 							  </ia:EventTriggerBehavior>
 						  </i:Interaction.Behaviors>
 					  
-						  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/info.svg"/>
+						  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/archive.svg"/>
 						  <TextBlock Text="Архив" IsVisible="{Binding IsOpen}"/>
 					  </StackPanel>
 
@@ -58,7 +58,7 @@
 							  </ia:EventTriggerBehavior>
 						  </i:Interaction.Behaviors>
 					  
-						  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/info.svg"/>
+						  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/delete.svg"/>
 						  <TextBlock Text="Корзина" IsVisible="{Binding IsOpen}"/>
 					  </StackPanel>
 
@@ -70,7 +70,7 @@
 							  </ia:EventTriggerBehavior>
 						  </i:Interaction.Behaviors>
 					  
-						  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/info.svg"/>
+						  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/settings.svg"/>
 						  <TextBlock Text="Настройки" IsVisible="{Binding IsOpen}"/>
 					  </StackPanel>
 				  </StackPanel>
@@ -93,14 +93,21 @@
 
 			  <DockPanel IsVisible="{Binding IsOpen}">
 				  <DockPanel IsVisible="{Binding IsMainPageOpen}">
-					  <TextBox Classes="menu" DockPanel.Dock="Top" PlaceholderText="Введите название"/>
+					  <TextBox Classes="menu" DockPanel.Dock="Top" PlaceholderText="Введите название">
+						  <TextBox.InnerRightContent>
+							  <Button Command="{Binding SearchNoteCommand}"
+									  Background="Transparent" BorderThickness="0" Padding="4">
+								  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/search.svg" Width="25" Height="25"/>
+							  </Button>
+						  </TextBox.InnerRightContent>
+					  </TextBox>
 			  
 					  <Border Classes="category">
 						  <StackPanel>
 							  <DockPanel DockPanel.Dock="Top">
 					  
-								  <Button DockPanel.Dock="Right">
-									  <Image Source="{Binding MenuImage}" Width="20" Height="20"/>						  
+								  <Button DockPanel.Dock="Right" Width="30" Height="30">
+									  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/refresh.svg" Width="30" Height="30"/>				  
 								  </Button>
 					  
 								  <TextBox Classes="menu" DockPanel.Dock="Top" PlaceholderText="Введите категорию"/>

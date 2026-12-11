@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Редактор заметки</title>
+  </head>
+  <body>
+    <div id="app">
+      <main id="editor" aria-label="Текст заметки"></main>
+      <section class="toolbar-shell" aria-label="Панель инструментов">
+        <div class="toolbar" role="toolbar" aria-label="Форматирование">
+          <button type="button" data-action="bold" title="Жирный"><b>B</b></button>
+          <button type="button" data-action="italic" title="Курсив"><i>I</i></button>
+          <button type="button" data-action="underline" title="Подчёркнутый"><u>U</u></button>
+          <button type="button" data-action="strike" title="Зачёркнутый"><s>S</s></button>
+          <span class="separator"></span>
+          <button type="button" data-action="color" title="Цвет текста" aria-haspopup="true" aria-expanded="false"><span class="color-icon">A</span><span class="color-caret">▾</span></button>
+          <span class="separator"></span>
+          <button type="button" data-action="paragraph" title="Обычный текст">Текст</button>
+          <button type="button" data-action="h1" title="Заголовок 1">H1</button>
+          <button type="button" data-action="h2" title="Заголовок 2">H2</button>
+          <button type="button" data-action="h3" title="Заголовок 3">H3</button>
+          <span class="separator"></span>
+          <button type="button" data-action="bulletList" title="Маркированный список">• Список</button>
+          <button type="button" data-action="orderedList" title="Нумерованный список">1. Список</button>
+          <span class="separator"></span>
+          <button type="button" data-action="undo" title="Отменить">↶</button>
+          <button type="button" data-action="redo" title="Повторить">↷</button>
+          <button type="button" data-action="image" title="Добавить изображение">Фото</button>
+          <button class="toolbar-toggle" type="button" aria-expanded="true" title="Свернуть панель" aria-label="Свернуть панель">›</button>
+        </div>
+      </section>
+
+      <div class="color-popover" role="menu" aria-label="Цвет текста" hidden>
+        <button type="button" data-color="#e53935" role="menuitem" title="Красный"><span class="swatch" style="--swatch:#e53935"></span>Красный</button>
+        <button type="button" data-color="#fbc02d" role="menuitem" title="Жёлтый"><span class="swatch" style="--swatch:#fbc02d"></span>Жёлтый</button>
+        <button type="button" data-color="#43a047" role="menuitem" title="Зелёный"><span class="swatch" style="--swatch:#43a047"></span>Зелёный</button>
+        <button type="button" data-color="#1e88e5" role="menuitem" title="Синий"><span class="swatch" style="--swatch:#1e88e5"></span>Синий</button>
+        <button type="button" data-color="#8e24aa" role="menuitem" title="Фиолетовый"><span class="swatch" style="--swatch:#8e24aa"></span>Фиолетовый</button>
+        <button type="button" data-color="#fb8c00" role="menuitem" title="Оранжевый"><span class="swatch" style="--swatch:#fb8c00"></span>Оранжевый</button>
+        <button type="button" data-color="#b08d57" role="menuitem" title="Охровый"><span class="swatch" style="--swatch:#b08d57"></span>Охровый</button>
+        <button type="button" data-color="default" role="menuitem" title="Стандартный цвет"><span class="swatch swatch-default">A</span>Стандартный</button>
+      </div>
+
+      <div class="editor-context-menu" role="menu" aria-label="Команды редактора" hidden>
+        <div class="context-row">
+          <button type="button" data-context-action="bold" role="menuitem"><b>Жирный</b></button>
+          <button type="button" data-context-action="italic" role="menuitem"><i>Курсив</i></button>
+          <button type="button" data-context-action="underline" role="menuitem"><u>Подчёркнутый</u></button>
+          <button type="button" data-context-action="strike" role="menuitem"><s>Зачёркнутый</s></button>
+        </div>
+        <div class="context-separator"></div>
+        <button type="button" data-context-action="paragraph" role="menuitem">Обычный текст</button>
+        <button type="button" data-context-action="h1" role="menuitem">Заголовок 1</button>
+        <button type="button" data-context-action="h2" role="menuitem">Заголовок 2</button>
+        <button type="button" data-context-action="h3" role="menuitem">Заголовок 3</button>
+        <div class="context-separator"></div>
+        <button type="button" data-context-action="bulletList" role="menuitem">Маркированный список</button>
+        <button type="button" data-context-action="orderedList" role="menuitem">Нумерованный список</button>
+        <div class="context-separator"></div>
+        <div class="context-colors" aria-label="Цвет текста">
+          <button type="button" data-color="#e53935" title="Красный"><span class="swatch" style="--swatch:#e53935"></span></button>
+          <button type="button" data-color="#fbc02d" title="Жёлтый"><span class="swatch" style="--swatch:#fbc02d"></span></button>
+          <button type="button" data-color="#43a047" title="Зелёный"><span class="swatch" style="--swatch:#43a047"></span></button>
+          <button type="button" data-color="#1e88e5" title="Синий"><span class="swatch" style="--swatch:#1e88e5"></span></button>
+          <button type="button" data-color="#8e24aa" title="Фиолетовый"><span class="swatch" style="--swatch:#8e24aa"></span></button>
+          <button type="button" data-color="#fb8c00" title="Оранжевый"><span class="swatch" style="--swatch:#fb8c00"></span></button>
+          <button type="button" data-color="#b08d57" title="Охровый"><span class="swatch" style="--swatch:#b08d57"></span></button>
+          <button type="button" data-color="default" title="Стандартный цвет"><span class="swatch swatch-default">A</span></button>
+        </div>
+        <div class="context-separator"></div>
+        <button type="button" data-context-action="undo" role="menuitem">↶ Отменить</button>
+        <button type="button" data-context-action="redo" role="menuitem">↷ Повторить</button>
+        <button type="button" data-context-action="image" role="menuitem">▧ Добавить фото</button>
+      </div>
+    </div>
+    <script type="module" src="/src/editor.js"></script>
+  </body>
+</html>

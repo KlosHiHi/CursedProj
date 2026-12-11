@@ -1,0 +1,146 @@
+:root {
+  font-family: Arial, "Segoe UI", sans-serif;
+  font-synthesis: style;
+  color-scheme: light;
+  --page-bg: #ffffff;
+  --page-fg: #202124;
+  --toolbar-bg: #f8f9fa;
+  --toolbar-border: #dfe3e8;
+  --button-bg: #ffffff;
+  --button-fg: #25282d;
+  --button-border: #d6d9de;
+  --button-hover: #eef1f5;
+  --button-active: #e4ebf7;
+  --button-active-border: #9bb5df;
+  --muted: #9aa0a6;
+  --separator: #d9dde3;
+  background: var(--page-bg);
+  color: var(--page-fg);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #1e1f22;
+  --page-fg: #e6e8eb;
+  --toolbar-bg: #292b30;
+  --toolbar-border: #41444b;
+  --button-bg: #34373d;
+  --button-fg: #f0f1f3;
+  --button-border: #50545c;
+  --button-hover: #41454d;
+  --button-active: #354d70;
+  --button-active-border: #668bbd;
+  --muted: #9299a4;
+  --separator: #555a63;
+}
+* { box-sizing: border-box; }
+html, body, #app { width: 100%; height: 100%; min-height: 0; margin: 0; }
+body { background: var(--page-bg); color: var(--page-fg); overflow: hidden; }
+#app { position: relative; height: 100vh; min-height: 0; }
+#editor { position: absolute; inset: 0; width: 100%; height: 100%; overflow-y: auto; padding: 30px 34px 50px; }
+#editor .ProseMirror { width: 100%; min-height: 100%; outline: none; color: var(--page-fg); caret-color: var(--page-fg); font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
+/* Keep the insertion caret visible in both themes. */
+#editor .ProseMirror:focus { caret-color: var(--page-fg); }
+/* The editor keeps its selection while dragging, but the blinking caret is hidden. */
+html.is-toolbar-dragging #editor .ProseMirror { caret-color: transparent !important; }
+html.is-toolbar-dragging, html.is-toolbar-dragging * { cursor: grabbing !important; }
+.ProseMirror p { margin: 0 0 12px; }
+.ProseMirror em, .ProseMirror i { font-style: italic !important; }
+.ProseMirror h1 { margin: 0 0 18px; font-size: 2em; line-height: 1.2; }
+.ProseMirror h2 { margin: 24px 0 12px; font-size: 1.55em; line-height: 1.25; }
+.ProseMirror h3 { margin: 20px 0 10px; font-size: 1.25em; line-height: 1.3; }
+.ProseMirror ul, .ProseMirror ol { padding-left: 28px; margin: 8px 0 14px; }
+.ProseMirror li { padding-left: 3px; }
+.ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; color: var(--muted); pointer-events: none; }
+.ProseMirror img { display: block; max-width: 100%; height: auto; margin: 12px 0; border-radius: 6px; }
+.toolbar-shell { position: fixed; z-index: 20; max-width: calc(100vw - 20px); filter: drop-shadow(0 5px 16px rgb(0 0 0 / 18%)); }
+.toolbar { display: flex; flex-flow: row nowrap; align-items: center; gap: 6px; width: max-content; max-width: calc(100vw - 20px); overflow-x: auto; overflow-y: hidden; padding: 9px; border: 1px solid var(--toolbar-border); border-radius: 12px; background: var(--toolbar-bg); color: var(--page-fg); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; scrollbar-width: none; }
+.toolbar::-webkit-scrollbar { display: none; }
+.toolbar:active { cursor: grabbing; }
+.toolbar > button, .toolbar > .separator { flex: 0 0 auto; }
+.toolbar-toggle { width: 28px; min-width: 28px !important; height: 30px; margin-left: 2px; padding: 0 !important; border-radius: 8px !important; font-size: 19px !important; cursor: pointer !important; }
+.toolbar button { min-width: 34px; height: 32px; padding: 0 9px; border: 1px solid var(--button-border); border-radius: 6px; background: var(--button-bg); color: var(--button-fg); font: inherit; cursor: pointer; }
+.toolbar button:hover:not(:disabled) { background: var(--button-hover); }
+.toolbar button:active:not(:disabled) { filter: brightness(.94); }
+.toolbar button.is-active { background: var(--button-active); border-color: var(--button-active-border); }
+.toolbar button:disabled { opacity: .38; cursor: not-allowed; }
+.toolbar button:focus-visible, .toolbar-toggle:focus-visible { outline: 2px solid #5688d8; outline-offset: 1px; }
+.separator { width: 1px; height: 22px; margin: 0 3px; background: var(--separator); }
+.toolbar-shell.is-collapsed .toolbar > :not(.toolbar-toggle) { display: none; }
+.toolbar-shell.is-collapsed .toolbar { width: auto; overflow: visible; }
+
+/* Underline and inline text colors are stored as Tiptap marks. */
+.ProseMirror u { text-decoration: underline; text-underline-offset: 2px; }
+.color-icon { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.color-caret { margin-left: 4px; font-size: 10px; }
+.color-popover, .editor-context-menu {
+  position: fixed;
+  z-index: 40;
+  min-width: 174px;
+  padding: 6px;
+  border: 1px solid var(--toolbar-border);
+  border-radius: 10px;
+  background: var(--toolbar-bg);
+  color: var(--page-fg);
+  box-shadow: 0 8px 26px rgb(0 0 0 / 22%);
+  font: 14px Arial, "Segoe UI", sans-serif;
+}
+.color-popover[hidden], .editor-context-menu[hidden] { display: none; }
+.color-popover button, .editor-context-menu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 31px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.color-popover button:hover, .editor-context-menu button:hover { background: var(--button-hover); }
+.swatch {
+  display: inline-flex;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(0 0 0 / 16%);
+  border-radius: 50%;
+  background: var(--swatch);
+}
+.swatch-default {
+  border: 1px solid var(--button-border);
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-size: 11px;
+  font-weight: 700;
+}
+.editor-context-menu { min-width: 230px; }
+.editor-context-menu .context-row { display: flex; gap: 2px; }
+.editor-context-menu .context-row button { justify-content: center; padding-inline: 7px; }
+.context-separator { height: 1px; margin: 5px 2px; background: var(--separator); }
+.context-colors { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px 5px; }
+.editor-context-menu .context-colors button {
+  justify-content: center;
+  width: 27px;
+  min-height: 27px;
+  padding: 4px;
+}
+.editor-context-menu .context-colors .swatch { width: 17px; height: 17px; }
+
+/* High-contrast filled hand cursor while moving the toolbar (no stroke/outline). */
+html[data-theme="light"].is-toolbar-dragging,
+html[data-theme="light"].is-toolbar-dragging * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%231f2937' d='M9 2a2 2 0 0 1 4 0v7.2l1.1-1.1a2 2 0 0 1 2.9 2.8l-4.8 5.2H8.5a3 3 0 0 1-2.7-1.7L3.5 10a1.8 1.8 0 0 1 3.1-1.8L9 11V2z'/%3E%3C/svg%3E") 9 9, grabbing !important;
+  outline: none !important;
+}
+html[data-theme="dark"].is-toolbar-dragging,
+html[data-theme="dark"].is-toolbar-dragging * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' d='M9 2a2 2 0 0 1 4 0v7.2l1.1-1.1a2 2 0 0 1 2.9 2.8l-4.8 5.2H8.5a3 3 0 0 1-2.7-1.7L3.5 10a1.8 1.8 0 0 1 3.1-1.8L9 11V2z'/%3E%3C/svg%3E") 9 9, grabbing !important;
+  outline: none !important;
+}
