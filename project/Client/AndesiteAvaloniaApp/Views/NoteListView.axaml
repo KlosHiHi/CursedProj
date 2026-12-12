@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              xmlns:controls="using:AndesiteAvaloniaApp.Controls"
+             xmlns:help="using:AndesiteAvaloniaApp.Helpers"
              xmlns:vm="using:AndesiteAvaloniaApp.ViewModels"
              x:Class="AndesiteAvaloniaApp.Views.NoteListView"
              x:DataType="vm:NoteListViewModel"
@@ -20,21 +21,62 @@
 		<vm:NoteListViewModel/>
 	</Design.DataContext>
 
-    <ScrollViewer>
-        <ItemsControl ItemsSource="{Binding Notes}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+			<ColumnDefinition/>
+			<ColumnDefinition Width="0.05*"/>
+			<ColumnDefinition Width="0.05*"/>
+        </Grid.ColumnDefinitions>
 
-            <i:Interaction.Behaviors>
-                <ia:EventTriggerBehavior EventName="DoubleTapped">
-                    <ia:InvokeCommandAction Command="{Binding OpenNoteCommand}" PassEventArgsToCommand="True"/>
-                </ia:EventTriggerBehavior>
-            </i:Interaction.Behaviors>
+        <Grid.RowDefinitions>
+			<RowDefinition/>
+			<RowDefinition Height="0.1*"/>
+			<RowDefinition Height="0.1*"/>
+        </Grid.RowDefinitions>
 
-            <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                    <controls:NoteView/>
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
 
-        </ItemsControl>
-    </ScrollViewer>
+        <ScrollViewer Grid.ColumnSpan="3" Grid.RowSpan="3" ZIndex="0">
+            <ItemsControl ItemsSource="{Binding Notes}">
+
+                <i:Interaction.Behaviors>
+                    <ia:EventTriggerBehavior EventName="DoubleTapped">
+                        <ia:InvokeCommandAction Command="{Binding OpenNoteCommand}" PassEventArgsToCommand="True"/>
+                    </ia:EventTriggerBehavior>
+                </i:Interaction.Behaviors>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <controls:NoteView/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+
+            </ItemsControl>
+        </ScrollViewer>        
+
+	    <Border Grid.ColumnSpan="3" Grid.RowSpan="3" Classes="shadow" IsVisible="{Binding IsAdd}" ZIndex="1">			
+	        <i:Interaction.Behaviors>
+		        <ia:EventTriggerBehavior EventName="PointerPressed">
+			        <ia:InvokeCommandAction Command="{Binding StopAddNoteCommand}"/>
+		        </ia:EventTriggerBehavior>
+	        </i:Interaction.Behaviors>
+        </Border>
+
+        <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Grid.ColumnSpan="3" Grid.RowSpan="3" IsVisible="{Binding IsAdd}" ZIndex="2">
+            <Border Classes="add_form">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="0.7*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBox Classes="add_form" Text="{Binding NewNoteTitle}" Margin="10"/>
+                    <Button Grid.Row="1" Content="Создать" HorizontalAlignment="Center" Command="{Binding AddNewNoteCommand}" Height="40" Margin="10"/>						
+                </Grid>			
+            </Border>
+        </Grid>        
+                
+        <Button Command="{Binding StartAddNoteCommand}" IsVisible="{Binding !IsAdd}" Grid.Row="1" Grid.Column="1" Width="70" Height="70" CornerRadius="50" ZIndex="3" Margin="50">
+			<help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/add.svg" />
+        </Button>
+    </Grid>
 </UserControl>

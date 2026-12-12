@@ -13,13 +13,19 @@ namespace OxideClassLibrary.Extensions
 
         private static void ExtractText(JsonElement element, StringBuilder result)
         {
+            if(result.Length >= 500)
+            {
+                result.Append("...");
+                return;
+            }
+
             if (element.ValueKind != JsonValueKind.Object)
                 return;
 
             if (element.TryGetProperty("type", out var type) && type.GetString() == "text")
             {
                 if (element.TryGetProperty("text", out var text)) 
-                    result.Append(text.GetString());
+                    result.Append($"{text.GetString()} ");
 
                 return;
             }
@@ -55,7 +61,8 @@ namespace OxideClassLibrary.Extensions
                 {
                     NoteId = note.NoteId,
                     Title = note.Title,
-                    Content = AnalyzeContent(note.Content),
+                    VisibleContent = AnalyzeContent(note.Content),
+                    JsonContent = note.Content,
                     CategoryId = note.CategoryId,
                     IsMerge = DefineMerge(note.NoteId, note.LastChangeTime),
                 };

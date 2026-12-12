@@ -19,7 +19,8 @@ namespace AndesiteAvaloniaApp.ViewModels
     {
         public Guid NoteId { get; set; }
         public string Title { get; set; } = null!;
-        public string Content { get; set; } = null!;
+        public string VisibleContent { get; set; } = null!;
+        public string JsonContent { get; set; } = null!;
         public Guid? CategoryId { get; set; }
         public bool IsMerge { get; set; }
     }
@@ -31,10 +32,36 @@ namespace AndesiteAvaloniaApp.ViewModels
         [ObservableProperty]
         private List<PresentNote> _notes = [];
 
+        [ObservableProperty]
+        private bool _isAdd = false;
+
+        [ObservableProperty]
+        private string _newNoteTitle = "";
+
+        [RelayCommand]
+        private async Task StartAddNote()
+        {
+            IsAdd = !IsAdd;
+
+        }
+
+        [RelayCommand]
+        private async Task StopAddNote()
+        {
+            IsAdd = !IsAdd;
+            NewNoteTitle = "";
+        }
+
+        [RelayCommand]
+        private async Task AddNewNote()
+        {
+            
+        }
+
         [RelayCommand]
         private async Task LoadUserNotesAsync()
         {
-            var userId = TokenStorage.Instance.GetId();
+            var userId = TokenStorage.Instance.GetUserId();
             string url = $"Notes/Active/userid={userId}";
 
             try
@@ -74,7 +101,7 @@ namespace AndesiteAvaloniaApp.ViewModels
                         {
                             NoteId = selectNote!.NoteId,
                             Title = selectNote.Title,
-                            Content = selectNote.Content,
+                            Content = selectNote.JsonContent,
                         };
 
                         _noteNavigationService.OpenEditorPage(note);

@@ -7,12 +7,17 @@ using Avalonia.Platform.Storage;
 using Avalonia.Styling;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MySqlX.XDevAPI;
 using OxideClassLibrary.DTOs;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Formats.Webp;
 using System;
 using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -22,6 +27,15 @@ namespace AndesiteAvaloniaApp.ViewModels
     public partial class NoteRedactorViewModel(INoteNavigationService service) : ViewModelBase
     {
         private readonly INoteNavigationService _noteNavigationService = service;
+
+        private readonly string[] _allowedExtensions = ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.gif"];
+        private readonly string _fileWebpExt = ".webp";
+
+        private readonly WebpEncoder _encoder = new()
+        {
+            Quality = 80,
+            FileFormat = WebpFileFormatType.Lossless
+        };
 
         [ObservableProperty]
         public NoteDto _currentNote = new();
@@ -82,53 +96,135 @@ namespace AndesiteAvaloniaApp.ViewModels
             return null;
         }
 
+        private async Task<string?> GetFilePathAsync()
+        {
+            try
+            {
+                var topLevel = TopLevel.GetTopLevel(GetMainTopLevel())
+                    ?? throw new InvalidOperationException();
+
+                var files = await topLevel.StorageProvider.OpenFilePickerAsync(
+                    new FilePickerOpenOptions
+                    {
+                        Title = "Выберите изображение",
+                        AllowMultiple = false,
+                        FileTypeFilter =
+                        [
+                            new FilePickerFileType("Изображения")
+                            {
+                                Patterns = _allowedExtensions
+                            }
+                        ]
+                    });
+
+                if (files.Count == 0)
+                    throw new InvalidDataException();
+
+                return files[0].Path.LocalPath;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[{ex.GetType()}] - {ex.Message}, {ex.Data}");
+                await MessageBoxService.ShowSimpleMessageBox("При открытии изображения произошла ошибка", MsgBoxType.Error);
+                return null;
+            }
+        }
+
         private async Task WebMessageRecive(object? sender, WebMessageReceivedEventArgs e)
         {
-            var webView = sender as NativeWebView;
+            try
+            {
+                var webView = sender as NativeWebView;
 
-            using var message = JsonDocument.Parse(e.Body);
+                using var message = JsonDocument.Parse(e.Body);
 
-            if (message.RootElement.GetProperty("type").GetString() != "requestImage")
-                return;
+                if (message.RootElement.GetProperty("type").GetString() != "requestImage")
+                    return;
 
-            var topLevel = TopLevel.GetTopLevel(GetMainTopLevel());
-            if (topLevel is null)
-                return;
+                var webpDestination = await ConvertImageToWebp()
+                    ?? throw new InvalidOperationException();
 
-            var files = await topLevel.StorageProvider.OpenFilePickerAsync(
-                new FilePickerOpenOptions
-                {
-                    Title = "Выберите изображение",
-                    AllowMultiple = false,
-                    FileTypeFilter =
-                    [
-                        new FilePickerFileType("Изображения")
-                        {
-                            Patterns = ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.gif"]
-                        }
-                    ]
-                });
+                await SendImageAsync(webpDestination);
+                await LoadImageToEditorAsync(webView!, webpDestination);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[{ex.GetType()}] - {ex.Message}, {ex.Data}");
+                await MessageBoxService.ShowSimpleMessageBox("При работе с изображением произошла ошибка", MsgBoxType.Error);
+            }
 
-            if (files.Count == 0)
-                return;
+        }
 
-            var extension = Path.GetExtension(files[0].Name).ToLowerInvariant();
-            var allowed = new[] { ".png", ".jpg", ".jpeg", ".webp", ".gif" };
-            if (!allowed.Contains(extension))
-                return;
+        private static async Task SendImageAsync(string imagePath)
+        {
+            var imageId = Path.GetFileNameWithoutExtension(imagePath);
+            var userId = TokenStorage.Instance.GetUserId();
+            string url = $"NoteImages/userid={userId}&imageId={imageId}";
 
-            var imageDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Andesite", "Images");
-            Directory.CreateDirectory(imageDirectory);
+            try
+            {
+                using var formData = new MultipartFormDataContent();
+                await using var fileStream = File.OpenRead(imagePath);
+                using var fileContent = new StreamContent(fileStream);
 
-            var destination = Path.Combine(imageDirectory, $"{Guid.NewGuid():N}{extension}");
+                fileContent.Headers.ContentType = new MediaTypeHeaderValue("image/webp");
 
-            await using (var source = await files[0].OpenReadAsync())
-            await using (var target = File.Create(destination))
-                await source.CopyToAsync(target);
+                formData.Add(fileContent, "image", imagePath);
 
-            var imageUri = new Uri(destination).AbsoluteUri;
-            var uriJson = JsonSerializer.Serialize(imageUri);
-            await webView!.InvokeScript($"window.noteEditor.insertImage({uriJson});");
+                var response = await HttpClientOption.Client.PostAsync(url, formData);
+                response.EnsureSuccessStatusCode();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[{ex.GetType()}] - {ex.Message}, {ex.Data}");
+                await MessageBoxService.ShowSimpleMessageBox("При отправке изображения на сервер произошла ошибка", MsgBoxType.Error);
+            }
+        }
+
+
+        private async Task<string?> ConvertImageToWebp()
+        {
+            try
+            {
+                var filePath = await GetFilePathAsync()
+                    ?? throw new InvalidDataException();
+
+                var extension = Path.GetExtension(filePath).ToLowerInvariant();
+                if (_allowedExtensions.Contains(extension))
+                    throw new InvalidDataException();
+
+                var imageDirectory = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Andesite", "Images");
+
+                Directory.CreateDirectory(imageDirectory);
+
+                var webpDestination = Path.Combine(imageDirectory, $"{Guid.NewGuid():N}{_fileWebpExt}");
+
+                using var image = await SixLabors.ImageSharp.Image.LoadAsync(filePath);
+                await image.SaveAsWebpAsync(webpDestination, _encoder);
+                return webpDestination;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[{ex.GetType()}] - {ex.Message}, {ex.Data}");
+                await MessageBoxService.ShowSimpleMessageBox("При обработке изображения произошла ошибка", MsgBoxType.Error);
+                return null;
+            }
+        }
+
+        private static async Task LoadImageToEditorAsync(NativeWebView webView, string webpDestination)
+        {
+            try
+            {
+                var imageUri = new Uri(webpDestination).AbsoluteUri;
+                var uriJson = JsonSerializer.Serialize(imageUri);
+                await webView!.InvokeScript($"window.noteEditor.insertImage({uriJson});");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[{ex.GetType()}] - {ex.Message}, {ex.Data}");
+                await MessageBoxService.ShowSimpleMessageBox("При загрузке изображения произошла ошибка", MsgBoxType.Error, "Ошибка загрузки");
+            }
         }
 
         private async Task SaveChangesAsync(string content, string urlType)
@@ -139,8 +235,14 @@ namespace AndesiteAvaloniaApp.ViewModels
 
             try
             {
-                var response = await HttpClientOption.Client.PutAsync(url, jsonContent)
-                    ?? throw new HttpRequestException();
+                var response = urlType switch
+                {
+                    "Title" => await HttpClientOption.Client.PutAsJsonAsync(url, content),
+                    "Content" => await HttpClientOption.Client.PutAsync(url, jsonContent) ?? throw new HttpRequestException(),
+                    _ => throw new NotImplementedException()
+                };
+                
+                response.EnsureSuccessStatusCode();
 
                 switch (response.StatusCode)
                 {
@@ -189,7 +291,7 @@ namespace AndesiteAvaloniaApp.ViewModels
             }
         }
 
-        private async Task<string?> GetNoteContentAsync(NativeWebView webView)
+        private static async Task<string?> GetNoteContentAsync(NativeWebView webView)
         {
             if (webView == null)
                 return null;

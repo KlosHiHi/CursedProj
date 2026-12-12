@@ -30,7 +30,7 @@ namespace AndesiteAvaloniaApp
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "Andesite", "token.txt");
 
-        public string? GetId()
+        public string? GetUserId()
         {
             var jwtToken = new JwtSecurityTokenHandler().ReadJwtToken(_token);
 

@@ -20,11 +20,12 @@
                 <ia:ChangePropertyAction PropertyName="BorderThickness" Value="3"/>
             </ia:DataTriggerBehavior>
         </i:Interaction.Behaviors>
+
         <Grid RowDefinitions="Auto,*">
             <TextBlock Text="{Binding Title}" FontSize="19" FontWeight="Bold" 
                        Foreground="{DynamicResource Accent}" TextTrimming="CharacterEllipsis"/>
 
-            <TextBlock Grid.Row="1" Margin="0,20,0,0" Text="{Binding Content}"
+            <TextBlock Grid.Row="1" Margin="0,20,0,0" Text="{Binding VisibleContent}"
                 TextWrapping="Wrap" MaxLines="12" Foreground="{DynamicResource TextPrimary}"/>
         </Grid>
     </Border>
