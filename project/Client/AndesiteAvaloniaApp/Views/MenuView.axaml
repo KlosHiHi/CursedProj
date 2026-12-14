@@ -93,7 +93,7 @@
 
 			  <DockPanel IsVisible="{Binding IsOpen}">
 				  <DockPanel IsVisible="{Binding IsMainPageOpen}">
-					  <TextBox Classes="menu" DockPanel.Dock="Top" PlaceholderText="Введите название">
+					  <TextBox Classes="menu" DockPanel.Dock="Top" Text="{Binding SearchNoteTitle}" PlaceholderText="Введите название...">
 						  <TextBox.InnerRightContent>
 							  <Button Command="{Binding SearchNoteCommand}"
 									  Background="Transparent" BorderThickness="0" Padding="4">
@@ -101,20 +101,53 @@
 							  </Button>
 						  </TextBox.InnerRightContent>
 					  </TextBox>
-			  
+					  
 					  <Border Classes="category">
 						  <StackPanel>
-							  <DockPanel DockPanel.Dock="Top">
+							  <DockPanel>
+								  <DockPanel DockPanel.Dock="Top">
+									  <Button DockPanel.Dock="Right" Width="30" Height="30" Command="{Binding RefreshCategoryFilterCommand}">
+										  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/refresh.svg" Width="30" Height="30"/>
+									  </Button>
 					  
-								  <Button DockPanel.Dock="Right" Width="30" Height="30">
-									  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/refresh.svg" Width="30" Height="30"/>				  
-								  </Button>
-					  
-								  <TextBox Classes="menu" DockPanel.Dock="Top" PlaceholderText="Введите категорию"/>
-					  
+									  <TextBox Text="{Binding SearchCategoryName}" Classes="menu" DockPanel.Dock="Top" PlaceholderText="Название категории...">
+										  <TextBox.InnerRightContent>
+											  <Button Command="{Binding SelectNoteCategoryCommand}" Background="Transparent" BorderThickness="0" Padding="4">
+												  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/search.svg" Width="25" Height="25"/>
+											  </Button>
+										  </TextBox.InnerRightContent>
+									  </TextBox>
+								  </DockPanel>
+
+								  <ScrollViewer>
+									  <ItemsControl ItemsSource="{Binding FilteredCategory}">
+
+										  <i:Interaction.Behaviors>
+											  <ia:EventTriggerBehavior EventName="DataContextChanged">
+												  <ia:InvokeCommandAction Command="{Binding SelectNoteCategoryCommand}" PassEventArgsToCommand="True"/>
+											  </ia:EventTriggerBehavior>
+										  </i:Interaction.Behaviors>
+
+										  <ItemsControl.ItemTemplate>
+											  <DataTemplate>
+												  <StackPanel Orientation="Horizontal" Spacing="12" Margin="4,6" VerticalAlignment="Center">													  
+
+													  <CheckBox IsChecked="{Binding IsSelected}" VerticalAlignment="Center" Margin="0"/>
+
+													  <help:SvgImage Source="{Binding IconPath}" Width="20" Height="20" VerticalAlignment="Center"/>
+
+													  <TextBlock Text="{Binding Name}" FontSize="14" VerticalAlignment="Center"/>
+
+												  </StackPanel>
+											  </DataTemplate>
+										  </ItemsControl.ItemTemplate>
+									  </ItemsControl>
+								  </ScrollViewer>
+
 							  </DockPanel>
 						  </StackPanel>
 					  </Border>
+
 				  </DockPanel>
 			  </DockPanel>
 		  </DockPanel>

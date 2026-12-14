@@ -116,7 +116,7 @@ public class NotesController(INotesService service) : ControllerBase
         if (note is null)
             return BadRequest();
 
-        return Created();
+        return Created("", note);
     }
 
     //[Authorize]

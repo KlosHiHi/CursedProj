@@ -49,7 +49,7 @@ namespace OxideWebApi.Controllers
         {
             var user = await _service.RegistrateUser(registrationData);
 
-            var responce = user?.ToDto();
+            var responce = user?.ToData();
 
             return (user is null)
                 ? BadRequest()

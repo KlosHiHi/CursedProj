@@ -83,7 +83,7 @@ namespace OxideWebApi.Services
                 issuer: configuration["Jwt:Issuer"],
                 audience: configuration["Jwt:Audience"],
                 claims: claims,
-                expires: DateTime.Now.AddSeconds(double.Parse(configuration["Jwt:LifeTimeDays"]!)),
+                expires: DateTime.Now.AddDays(double.Parse(configuration["Jwt:LifeTimeDays"]!)),
                 signingCredentials: credentials
             );
 

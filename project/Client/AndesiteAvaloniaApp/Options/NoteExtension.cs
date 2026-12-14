@@ -6,14 +6,13 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 
-namespace OxideClassLibrary.Extensions
+namespace AndesiteAvaloniaApp.Options
 {
     public static class NoteExtension
     {
-
         private static void ExtractText(JsonElement element, StringBuilder result)
         {
-            if(result.Length >= 500)
+            if (result.Length >= 500)
             {
                 result.Append("...");
                 return;
@@ -24,7 +23,7 @@ namespace OxideClassLibrary.Extensions
 
             if (element.TryGetProperty("type", out var type) && type.GetString() == "text")
             {
-                if (element.TryGetProperty("text", out var text)) 
+                if (element.TryGetProperty("text", out var text))
                     result.Append($"{text.GetString()} ");
 
                 return;
@@ -51,6 +50,8 @@ namespace OxideClassLibrary.Extensions
 
         private static bool DefineMerge(Guid noteId, DateTime serverChangeTime)
         {
+
+
             return false;
         }
 

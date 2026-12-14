@@ -31,9 +31,7 @@ namespace AndesiteAvaloniaApp.Helpers
         {
             var result = _notesState;
 
-            return String.IsNullOrWhiteSpace(result)
-                ? true
-                : result == "Yes";
+            return String.IsNullOrWhiteSpace(result) || result == "Yes";
         }
 
         public void Load()

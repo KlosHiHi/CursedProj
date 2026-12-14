@@ -7,7 +7,6 @@ using Avalonia.Platform.Storage;
 using Avalonia.Styling;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MySqlX.XDevAPI;
 using OxideClassLibrary.DTOs;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Formats.Webp;
@@ -24,9 +23,10 @@ using System.Threading.Tasks;
 
 namespace AndesiteAvaloniaApp.ViewModels
 {
-    public partial class NoteRedactorViewModel(INoteNavigationService service) : ViewModelBase
+    public partial class NoteRedactorViewModel(INoteNavigationService service, ILocalDbService localDbService) : ViewModelBase
     {
         private readonly INoteNavigationService _noteNavigationService = service;
+        private readonly ILocalDbService _localDbService = localDbService;
 
         private readonly string[] _allowedExtensions = ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.gif"];
         private readonly string _fileWebpExt = ".webp";
@@ -66,6 +66,8 @@ namespace AndesiteAvaloniaApp.ViewModels
                 return;
 
             await SaveChangesAsync(newTitle, "Title");
+
+            await _localDbService.UpdateTitleAsync(CurrentNote.NoteId, newTitle);
         }
 
         [RelayCommand]
@@ -78,6 +80,7 @@ namespace AndesiteAvaloniaApp.ViewModels
             if (content != null)
                 CurrentNote.Content = content;
 
+            await _localDbService.UpdateTitleAsync(CurrentNote.NoteId, CurrentNote.Content);
             await SaveChangesAsync(CurrentNote.Content, "Content");
         }
 
@@ -241,7 +244,7 @@ namespace AndesiteAvaloniaApp.ViewModels
                     "Content" => await HttpClientOption.Client.PutAsync(url, jsonContent) ?? throw new HttpRequestException(),
                     _ => throw new NotImplementedException()
                 };
-                
+
                 response.EnsureSuccessStatusCode();
 
                 switch (response.StatusCode)

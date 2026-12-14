@@ -13,7 +13,7 @@
 		<vm:PresentNote/>
 	</Design.DataContext>
 
-    <Border Background="{DynamicResource SurfaceHigh}" CornerRadius="20" Padding="18" Margin="8">
+    <Border Classes="note_card">
         <i:Interaction.Behaviors>
             <ia:DataTriggerBehavior Binding="{Binding IsMerge}" Value="True">
                 <ia:ChangePropertyAction PropertyName="BorderBrush" Value="{DynamicResource SecondAccent}"/>

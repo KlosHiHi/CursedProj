@@ -13,7 +13,7 @@ namespace OxideWebApi.Controllers
 
         //[Authorize]
         [HttpPost("userid={userId}&imageId={imageId}")]
-        public async Task<IActionResult> LoadImage(IFormFile image, string userId, string imageId)
+        public async Task<IActionResult> LoadImage(IFormFile image, Guid userId, Guid imageId)
         {
             if (image.Length == 0)
                 return BadRequest("Файл пустой");
@@ -24,7 +24,7 @@ namespace OxideWebApi.Controllers
                 return BadRequest("Недопустимый формат");
 
             var safeName = $"{imageId}{fileExtension}";
-            var userDir = Path.Combine(_serverWebDir, userId);
+            var userDir = Path.Combine(_serverWebDir, userId.ToString());
             Directory.CreateDirectory(userDir);
 
             var filePath = Path.Combine(userDir, safeName);
@@ -40,14 +40,15 @@ namespace OxideWebApi.Controllers
         }
 
         //[Authorize]
-        [HttpGet("imageId={imageId}")]
-        public async Task<IActionResult> GetImage(string imageId)
+        [HttpGet("userid={userId}&imageId={imageId}")]
+        public async Task<IActionResult> GetImage(Guid userId, Guid imageId)
         {
             var noteImageName = Path.GetFileName($"{imageId}{_allowExtension}");
-            var filePath = Path.Combine(_serverWebDir, noteImageName);
+            var filePath = Path.Combine(_serverWebDir, userId.ToString(), noteImageName);
 
             if (!System.IO.File.Exists(filePath))
                 return NotFound();
+
             var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
             return File(stream, _contentType);
         }

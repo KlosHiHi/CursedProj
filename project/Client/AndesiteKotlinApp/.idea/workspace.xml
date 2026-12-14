@@ -5,8 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02b3fa73-a0a8-4544-ac23-33a319db1a5c" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Server/OxideWebApi/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../../Server/OxideWebApi/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Assets/Styles/Styles.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Assets/Styles/Styles.axaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Helpers/SvgLoader.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Helpers/SvgLoader.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Options/NoteExtension.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Options/NoteExtension.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ServiceLocator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ServiceLocator.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/MenuViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/MenuViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/NoteListViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/NoteListViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Views/MenuView.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Views/MenuView.axaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Views/NoteListView.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Views/NoteListView.axaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Server/OxideWebApi/Controllers/CategoriesController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../../Server/OxideWebApi/Controllers/CategoriesController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Server/OxideWebApi/Controllers/NoteImagesController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../../Server/OxideWebApi/Controllers/NoteImagesController.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -16,7 +24,7 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[]" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[LocalEmulator::path=C:\Users\vaces\.android\avd\Medium_Phone.avd]" />
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
       <ProjectState />

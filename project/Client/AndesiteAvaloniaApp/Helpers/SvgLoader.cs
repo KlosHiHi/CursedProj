@@ -14,9 +14,7 @@ namespace AndesiteAvaloniaApp.Helpers;
 
 public class SvgImage : Control
 {
-    public static readonly StyledProperty<string?> SourceProperty =
-        AvaloniaProperty.Register<SvgImage, string?>(
-            nameof(Source));
+    public static readonly StyledProperty<string?> SourceProperty = AvaloniaProperty.Register<SvgImage, string?>(nameof(Source));
 
     private Bitmap? _bitmap;
 

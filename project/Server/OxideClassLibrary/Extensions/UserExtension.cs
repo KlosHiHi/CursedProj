@@ -7,7 +7,7 @@ namespace OxideClassLibrary.Extensions
     {
         extension(User user)
         {
-            public UserData? ToDto()
+            public UserData? ToData()
                 => user is null ? null : new()
                 {
                     UserId = user.UserId,
@@ -19,11 +19,29 @@ namespace OxideClassLibrary.Extensions
 
                     IsVerify = user.IsVerify,
                 };
+
+            public UserDto? ToDto()
+                => user is null ? null : new()
+                {
+                    UserId = user.UserId,
+                    Login = user.Login,
+
+                    Email = user.Email,
+                    CreateTime = user.CreateTime,
+
+                    UserCategories = [],
+                    NotesCount = 0,
+
+                    IsVerify = user.IsVerify,
+                };
         }
 
         extension(IEnumerable<User> users)
         {
-            public IEnumerable<UserData?> ToDtos()
+            public IEnumerable<UserData?> ToDatas()
+                => users.Select(ToData);
+
+            public IEnumerable<UserDto?> ToDtos()
                 => users.Select(ToDto);
         }
     }

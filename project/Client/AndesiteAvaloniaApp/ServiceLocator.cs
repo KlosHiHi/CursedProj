@@ -37,6 +37,9 @@ namespace AndesiteAvaloniaApp
                 .AddScoped<IAuthService, AuthService>()
                 .AddScoped<IEditProfileService, EditProfileService>()
                 .AddScoped<INoteNavigationService, NoteNavigationService>()
+                .AddScoped<INoteHelpService, NoteHelpService>()
+
+                .AddScoped<ILocalDbService, LocalDbService>()
 
                 .AddDbContextFactory<PotassiumDbContext>(options => options.UseSqlite($"Data Source={dbPath}"))
                 ;
@@ -47,7 +50,7 @@ namespace AndesiteAvaloniaApp
         private static async Task<string> SetUpLocalDb()
         {
             var appDatapath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            var appFolder = Path.Combine(appDatapath, "Andesite", "MyNotes");
+            var appFolder = Path.Combine(appDatapath, "Andesite", "PotassiumDb");
 
             Directory.CreateDirectory(appFolder);
 
