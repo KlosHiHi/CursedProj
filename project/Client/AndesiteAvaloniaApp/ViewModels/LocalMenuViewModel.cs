@@ -69,7 +69,7 @@ namespace AndesiteAvaloniaApp.ViewModels
             _noteHelpService = helpService;
             _localDbService = localDbService;
 
-            var noteEditorService = ServiceLocator.ServiceProvider.GetRequiredService<INoteNavigationService>();
+            var noteEditorService = ServiceLocator.ServiceProvider.GetRequiredService<ILocalNoteNavigationService>();
             noteEditorService.OnLoadEditor = OnLoadEditor;
             noteEditorService.OnCloseEditor = OnCloseEditor;
         }

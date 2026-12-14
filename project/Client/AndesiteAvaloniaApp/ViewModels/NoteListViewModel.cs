@@ -16,14 +16,47 @@ using System.Threading.Tasks;
 
 namespace AndesiteAvaloniaApp.ViewModels
 {
-    public class PresentNote
+    public partial class PresentNote : ViewModelBase
     {
         public Guid NoteId { get; set; }
         public string Title { get; set; } = null!;
         public string VisibleContent { get; set; } = null!;
         public string JsonContent { get; set; } = null!;
         public Guid? CategoryId { get; set; }
+        public string Role { get; set; } = null!;
         public bool IsMerge { get; set; }
+
+
+        [RelayCommand]
+        private async Task ChangeNoteState(string stateType)
+        {
+            string url = $"Notes/{stateType}/noteid={NoteId}​";
+
+            try
+            {
+                var response = await HttpClientOption.Client.DeleteAsync(url)
+                    ?? throw new NotImplementedException();
+
+                response.EnsureSuccessStatusCode();
+
+                switch (response.StatusCode)
+                {
+                    case HttpStatusCode.OK:
+                        await MessageBoxService.ShowSimpleMessageBox("Состояние записи успешно изменено", MsgBoxType.Success);
+                        break;
+                    case HttpStatusCode.BadRequest:
+                        await MessageBoxService.ShowSimpleMessageBox("При добавлении произошла ошибка", MsgBoxType.Error, "Ошибка запроса");
+                        break;
+                    case HttpStatusCode.NotFound:
+                        await MessageBoxService.ShowSimpleMessageBox("При добавлении произошла ошибка", MsgBoxType.Error, "Не найден");
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[{ex.GetType()}] - {ex.Message}, {ex.Data}");
+            }
+        }
     }
 
     public partial class NoteListViewModel : ViewModelBase
@@ -56,6 +89,7 @@ namespace AndesiteAvaloniaApp.ViewModels
         public NoteListViewModel(INoteNavigationService navigationService, INoteHelpService helpService, ILocalDbService localDbService)
         {
             _noteNavigationService = navigationService;
+            _noteNavigationService.OnCloseEditor += LoadUpdateNotesAsync;
             _noteHelpService = helpService;
             _localDbService = localDbService;
 
@@ -66,10 +100,10 @@ namespace AndesiteAvaloniaApp.ViewModels
 
         private void _noteHelpService_OnNoteFilter()
         {
-            FilterCategory();
+            FilterNotes();
         }
 
-        private void FilterCategory()
+        private void FilterNotes()
         {
             var selectedCatIds = _noteHelpService.SelectedCategories;
             var title = _noteHelpService.NoteTitleFilterName;
@@ -158,8 +192,7 @@ namespace AndesiteAvaloniaApp.ViewModels
             }
         }
 
-        [RelayCommand]
-        private async Task LoadUserNotesAsync()
+        private async void LoadUpdateNotesAsync()
         {
             var userId = TokenStorage.Instance.GetUserId();
             string url = $"Notes/Active/userid={userId}";
@@ -179,6 +212,12 @@ namespace AndesiteAvaloniaApp.ViewModels
             {
                 Debug.WriteLine($"[{ex.GetType()}] - {ex.Message}, {ex.Data}");
             }
+        }
+
+        [RelayCommand]
+        private async Task LoadUserNotesAsync()
+        {
+            LoadUpdateNotesAsync();
         }
 
         private static List<PresentNote> FormatData(List<NoteDto> notesDto)
@@ -203,6 +242,7 @@ namespace AndesiteAvaloniaApp.ViewModels
                             NoteId = selectNote!.NoteId,
                             Title = selectNote.Title,
                             Content = selectNote.JsonContent,
+                            Role = selectNote.Role,
                         };
 
                         _noteNavigationService.OpenEditorPage(note);

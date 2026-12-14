@@ -120,7 +120,7 @@ public class NotesController(INotesService service) : ControllerBase
     }
 
     //[Authorize]
-    [HttpPut("Archive/noteid={noteid}")]
+    [HttpDelete("Archive/noteid={noteid}")]
     public async Task<IActionResult> ArchiveNote(Guid? noteid)
     {
         var result = await _notesService.ChangeNoteState(noteid, NoteState.Archive);
@@ -138,7 +138,7 @@ public class NotesController(INotesService service) : ControllerBase
     }
 
     //[Authorize]
-    [HttpPut("Return/noteid={noteid}")]
+    [HttpDelete("Return/noteid={noteid}")]
     public async Task<IActionResult> ReturnNote(Guid? noteid)
     {
         var result = await _notesService.ChangeNoteState(noteid, NoteState.Activate);

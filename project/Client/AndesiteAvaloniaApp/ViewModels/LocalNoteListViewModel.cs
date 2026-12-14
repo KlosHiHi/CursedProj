@@ -18,7 +18,7 @@ namespace AndesiteAvaloniaApp.ViewModels
 {
     public partial class LocalNoteListViewModel : ViewModelBase
     {
-        private readonly INoteNavigationService _noteNavigationService;
+        private readonly ILocalNoteNavigationService _noteNavigationService;
         private readonly INoteHelpService _noteHelpService;
         private readonly ILocalDbService _localDbService;
 
@@ -43,7 +43,7 @@ namespace AndesiteAvaloniaApp.ViewModels
         [ObservableProperty]
         private string _newNoteTitle = "";
 
-        public LocalNoteListViewModel(INoteNavigationService navigationService, INoteHelpService helpService, ILocalDbService localDbService)
+        public LocalNoteListViewModel(ILocalNoteNavigationService navigationService, INoteHelpService helpService, ILocalDbService localDbService)
         {
             _noteNavigationService = navigationService;
             _noteHelpService = helpService;

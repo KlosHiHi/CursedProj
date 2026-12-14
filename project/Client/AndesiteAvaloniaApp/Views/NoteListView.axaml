@@ -33,7 +33,17 @@
 
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <controls:NoteView/>
+							<Border>
+								<Border.ContextMenu>
+									<ContextMenu DataContext="{Binding}">
+										<MenuItem Header="Архивировать запись" Tag="Archive" Command="{Binding ChangeNoteStateCommand}" CommandParameter="{Binding $self.Tag}"/>
+										<MenuItem Header="Отправить запись в мусорку" Tag="Trash" Command="{Binding ChangeNoteStateCommand}" CommandParameter="{Binding $self.Tag}"/>
+										<MenuItem Header="Отозвать доступ к записи" Tag="ClearCategory" Command="{Binding ChangeNoteStateCommand}" CommandParameter="{Binding $self.Tag}"/>
+									</ContextMenu>
+								</Border.ContextMenu>
+								
+								<controls:NoteView/>
+							</Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
 

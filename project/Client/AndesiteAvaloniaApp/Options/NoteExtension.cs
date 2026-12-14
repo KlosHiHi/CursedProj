@@ -65,6 +65,7 @@ namespace AndesiteAvaloniaApp.Options
                     VisibleContent = AnalyzeContent(note.Content),
                     JsonContent = note.Content,
                     CategoryId = note.CategoryId,
+                    Role = note.Role,
                     IsMerge = DefineMerge(note.NoteId, note.LastChangeTime),
                 };
         }
@@ -85,6 +86,7 @@ namespace AndesiteAvaloniaApp.Options
                     VisibleContent = AnalyzeContent(note.Content),
                     JsonContent = note.Content,
                     CategoryId = note.CategoryId is null ? null : Guid.Parse(note.CategoryId),
+                    Role = "Владелец",
                     IsMerge = false,
                 };
         }

@@ -17,9 +17,9 @@ using System.Threading.Tasks;
 
 namespace AndesiteAvaloniaApp.ViewModels
 {
-    public partial class LocalNoteRedactorViewModel(INoteNavigationService service, ILocalDbService localDbService) : ViewModelBase
+    public partial class LocalNoteRedactorViewModel(ILocalNoteNavigationService service, ILocalDbService localDbService) : ViewModelBase
     {
-        private readonly INoteNavigationService _noteNavigationService = service;
+        private readonly ILocalNoteNavigationService _noteNavigationService = service;
         private readonly ILocalDbService _localDbService = localDbService;
 
         private readonly string[] _allowedExtensions = ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.gif"];
@@ -72,7 +72,7 @@ namespace AndesiteAvaloniaApp.ViewModels
             if (content != null)
                 CurrentNote.Content = content;
 
-            await _localDbService.UpdateTitleAsync(CurrentNote.NoteId, CurrentNote.Content);
+            await _localDbService.UpdateContentAsync(CurrentNote.NoteId, CurrentNote.Content);
         }
 
         private static TopLevel? GetMainTopLevel()

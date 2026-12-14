@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <AvaloniaResource Remove="Assets\Editor\editor.html" />
+    <AvaloniaResource Remove="Assets\Editor\viewer.html" />
   </ItemGroup>
 	
 	
@@ -74,6 +75,9 @@
 
   <ItemGroup>
     <None Update="Assets\Editor\editor.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Editor\viewer.html">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>

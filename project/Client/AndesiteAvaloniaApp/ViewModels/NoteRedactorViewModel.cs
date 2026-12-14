@@ -41,6 +41,7 @@ namespace AndesiteAvaloniaApp.ViewModels
         public NoteDto _currentNote = new();
 
         private string editorPath = Path.Combine(Environment.CurrentDirectory, "Assets", "Editor", "editor.html");
+        private string viewerPath = Path.Combine(Environment.CurrentDirectory, "Assets", "Editor", "viewer.html");
 
         [RelayCommand]
         private async Task OpenEditorWeb(NativeWebView webView)
@@ -48,7 +49,10 @@ namespace AndesiteAvaloniaApp.ViewModels
             if (webView == null)
                 return;
 
-            webView.Navigate(new Uri(editorPath));
+            CurrentNote = _noteNavigationService.Note!;
+            var path = CurrentNote.Role == "Зритель" ? viewerPath : editorPath;
+
+            webView.Navigate(new Uri(path));
 
             CurrentNote = _noteNavigationService.Note!;
 
@@ -72,15 +76,18 @@ namespace AndesiteAvaloniaApp.ViewModels
         [RelayCommand]
         private async Task CloseEditorWebAsync(NativeWebView webView)
         {
+            if (!(CurrentNote.Role == "Зритель"))
+            {
+                var content = await GetNoteContentAsync(webView);
+
+                if (content != null)
+                    CurrentNote.Content = content;
+
+                await _localDbService.UpdateContentAsync(CurrentNote.NoteId, CurrentNote.Content);
+                await SaveChangesAsync(CurrentNote.Content, "Content");
+            }
+
             await _noteNavigationService.CloseEditorPage();
-
-            var content = await GetNoteContentAsync(webView);
-
-            if (content != null)
-                CurrentNote.Content = content;
-
-            await _localDbService.UpdateTitleAsync(CurrentNote.NoteId, CurrentNote.Content);
-            await SaveChangesAsync(CurrentNote.Content, "Content");
         }
 
         private static TopLevel? GetMainTopLevel()
@@ -278,10 +285,11 @@ namespace AndesiteAvaloniaApp.ViewModels
 
         private async Task SendDocument(NativeWebView webView)
         {
-            await webView!.InvokeScript($"window.noteEditor.setContent({CurrentNote.Content});");
+            var jsonLiteral = JsonSerializer.Serialize(CurrentNote.Content);
+            await webView!.InvokeScript($"window.note{(CurrentNote.Role == "Зритель" ? "Viewer" : "Editor")}.setContent({jsonLiteral});");
         }
 
-        private static async Task SetEditorTheme(NativeWebView webView)
+        private async Task SetEditorTheme(NativeWebView webView)
         {
             if (Application.Current is { } app)
             {
@@ -289,7 +297,7 @@ namespace AndesiteAvaloniaApp.ViewModels
 
                 bool isDark = activeTheme == ThemeVariant.Dark;
                 var theme = isDark ? "dark" : "light";
-                await webView!.InvokeScript($"window.noteEditor.setTheme('{theme}');");
+                await webView!.InvokeScript($"window.note{(CurrentNote.Role == "Зритель" ? "Viewer" : "Editor")}.setTheme('{theme}');");
             }
         }
 
