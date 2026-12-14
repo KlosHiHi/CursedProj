@@ -1,20 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AndroidLayouts">
+    <shared>
+      <config />
+    </shared>
+  </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02b3fa73-a0a8-4544-ac23-33a319db1a5c" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Assets/Styles/Styles.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Assets/Styles/Styles.axaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Helpers/SvgLoader.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Helpers/SvgLoader.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../../GOALS.md" beforeDir="false" afterPath="$PROJECT_DIR$/../../../GOALS.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Options/CategoryExtension.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Options/CategoryExtension.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Options/NoteExtension.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Options/NoteExtension.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ServiceLocator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ServiceLocator.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/MenuViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/MenuViewModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/NoteListViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/NoteListViewModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Views/MenuView.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Views/MenuView.axaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Views/NoteListView.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Views/NoteListView.axaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Server/OxideWebApi/Controllers/CategoriesController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../../Server/OxideWebApi/Controllers/CategoriesController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Server/OxideWebApi/Controllers/NoteImagesController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../../Server/OxideWebApi/Controllers/NoteImagesController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Services/AuthService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Services/AuthService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Services/LocalDbService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Services/LocalDbService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/TokenStorage.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/TokenStorage.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/CreateLocalWindowViewModel.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/LoginViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/LoginViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/MainWindowViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/MainWindowViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/NoteRedactorViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/ViewModels/NoteRedactorViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Views/CreateLocalWindow.axaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Views/CreateLocalWindow.axaml.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Views/LoginView.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/../AndesiteAvaloniaApp/Views/LoginView.axaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

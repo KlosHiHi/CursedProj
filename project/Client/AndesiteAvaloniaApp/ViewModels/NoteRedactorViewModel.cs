@@ -65,9 +65,8 @@ namespace AndesiteAvaloniaApp.ViewModels
             if (String.IsNullOrWhiteSpace(newTitle))
                 return;
 
-            await SaveChangesAsync(newTitle, "Title");
-
             await _localDbService.UpdateTitleAsync(CurrentNote.NoteId, newTitle);
+            await SaveChangesAsync(newTitle, "Title");
         }
 
         [RelayCommand]

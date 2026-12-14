@@ -4,9 +4,9 @@ using Avalonia.Markup.Xaml;
 
 namespace AndesiteAvaloniaApp.Views;
 
-public partial class CreateLocalWindow : Window
+public partial class LocalNoteListView : UserControl
 {
-    public CreateLocalWindow()
+    public LocalNoteListView()
     {
         InitializeComponent();
     }

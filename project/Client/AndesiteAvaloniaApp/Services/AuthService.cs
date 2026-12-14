@@ -17,7 +17,7 @@ namespace AndesiteAvaloniaApp.Services
 
         Task<UserData?> RegisterUserAsync(string login, string password, string? email);
 
-        void CompleteWork(Window callWindow, string workType);
+        void CompleteWork(Window? callWindow, string workType);
         Task<bool> CheckLogin(string login);
     }
 
@@ -80,10 +80,10 @@ namespace AndesiteAvaloniaApp.Services
             }
         }
 
-        public void CompleteWork(Window callWindow, string workType)
+        public void CompleteWork(Window? callWindow, string workType)
         {
             LoginAction?.Invoke(workType);
-            callWindow!.Close();
+            callWindow?.Close();
         }
 
         public async Task<bool> CheckLogin(string login)

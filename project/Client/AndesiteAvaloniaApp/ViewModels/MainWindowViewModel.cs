@@ -1,14 +1,11 @@
 ﻿using AndesiteAvaloniaApp.Helpers;
 using AndesiteAvaloniaApp.Options;
 using AndesiteAvaloniaApp.Services;
-using AndesiteAvaloniaApp.Views;
-using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Diagnostics;
 using System.Net;
-using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace AndesiteAvaloniaApp.ViewModels
@@ -17,6 +14,7 @@ namespace AndesiteAvaloniaApp.ViewModels
     {
         private LoginViewModel _loginView = null!;
         private MenuViewModel _menuView = null!;
+        private LocalMenuViewModel _localView = null!;
         public event Action<string>? OnLoginSuccess;
         public event Action? OnLogout;
 
@@ -68,6 +66,7 @@ namespace AndesiteAvaloniaApp.ViewModels
 
             _menuView = ServiceLocator.ServiceProvider.GetRequiredService<MenuViewModel>();
             _loginView = ServiceLocator.ServiceProvider.GetRequiredService<LoginViewModel>();
+            _localView = ServiceLocator.ServiceProvider.GetRequiredService<LocalMenuViewModel>();
         }
 
         private static async Task<bool> CheckAuth()
@@ -102,7 +101,10 @@ namespace AndesiteAvaloniaApp.ViewModels
 
         private void MainWindowViewModel_OnLoginSuccess(string result)
         {
-            CurrentPage = _menuView;
+            if (result == "create_local")
+                CurrentPage = _localView;
+            else
+                CurrentPage = _menuView;
         }
     }
 }

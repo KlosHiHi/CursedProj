@@ -1,0 +1,80 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AndesiteAvaloniaApp.Views.LocalNoteListView"
+
+             xmlns:vm="using:AndesiteAvaloniaApp.ViewModels"
+             x:DataType="vm:LocalNoteListViewModel"
+
+			 xmlns:i="using:Avalonia.Xaml.Interactivity"
+			 xmlns:ia="using:Avalonia.Xaml.Interactions.Core"
+             xmlns:controls="using:AndesiteAvaloniaApp.Controls"
+             xmlns:help="using:AndesiteAvaloniaApp.Helpers"
+             >
+    <i:Interaction.Behaviors>
+		<ia:EventTriggerBehavior EventName="Loaded">
+			<ia:InvokeCommandAction Command="{Binding LoadUserNotesCommand}"/>
+		</ia:EventTriggerBehavior>
+	</i:Interaction.Behaviors>
+
+	<Design.DataContext>
+		<vm:LocalNoteListViewModel/>
+	</Design.DataContext>
+	
+    <Grid>
+        <ScrollViewer ZIndex="0">
+            <Panel>
+                <ItemsControl ItemsSource="{Binding FilteredNotes}">
+                    <i:Interaction.Behaviors>
+                        <ia:EventTriggerBehavior EventName="DoubleTapped">
+                            <ia:InvokeCommandAction Command="{Binding OpenNoteCommand}" PassEventArgsToCommand="True"/>
+                        </ia:EventTriggerBehavior>
+                    </i:Interaction.Behaviors>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <controls:NoteView/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+
+                </ItemsControl>
+
+                <TextBlock Classes="message" Text="Записей не найдено" IsVisible="{Binding IsListEmpty}"/>
+
+            </Panel>
+        </ScrollViewer>        
+
+	    <Border Classes="shadow" IsVisible="{Binding IsAdd}" ZIndex="1">			
+	        <i:Interaction.Behaviors>
+		        <ia:EventTriggerBehavior EventName="PointerPressed">
+			        <ia:InvokeCommandAction Command="{Binding StopAddNoteCommand}"/>
+		        </ia:EventTriggerBehavior>
+	        </i:Interaction.Behaviors>
+        </Border>
+
+        <Grid VerticalAlignment="Center" HorizontalAlignment="Center" IsVisible="{Binding IsAdd}" ZIndex="2">
+            <Border Classes="add_form">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4">
+
+                    <TextBlock Classes="message" Text="Новая запись"/>
+
+                    <TextBox Classes="add_form" Grid.Row="1" Text="{Binding NewNoteTitle}" PlaceholderText="Название..."/>
+
+                    <ComboBox Classes="add_form" Grid.Row="2" ItemsSource="{Binding UserCategories}" SelectedItem="{Binding NewNoteCategory}" DisplayMemberBinding="{Binding Name}"/>
+
+                    <Button Classes="add_form" Grid.Row="3" Command="{Binding AddNewNoteCommand}"/>	
+                
+                </Grid>			
+            </Border>
+        </Grid>
+
+        <Button Command="{Binding StartAddNoteCommand}" IsVisible="{Binding !IsAdd}" 
+                HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                Width="70" Height="70" CornerRadius="35" Margin="0,0,32,32" ZIndex="3">
+            <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/add.svg"/>
+        </Button>
+    </Grid>
+
+</UserControl>

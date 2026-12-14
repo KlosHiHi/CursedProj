@@ -24,7 +24,6 @@ namespace AndesiteAvaloniaApp
 
                 .AddTransient<SignInWindowViewModel>()
                 .AddTransient<RegisterWindowViewModel>()
-                .AddTransient<CreateLocalWindowViewModel>()
 
                 .AddScoped<NoteListViewModel>()
                 .AddScoped<ProfileViewModel>()
@@ -33,6 +32,10 @@ namespace AndesiteAvaloniaApp
                 .AddScoped<SettingViewModel>()
 
                 .AddScoped<NoteRedactorViewModel>()
+
+                .AddScoped<LocalNoteRedactorViewModel>()
+                .AddScoped<LocalNoteListViewModel>()
+                .AddScoped<LocalMenuViewModel>()
 
                 .AddScoped<IAuthService, AuthService>()
                 .AddScoped<IEditProfileService, EditProfileService>()

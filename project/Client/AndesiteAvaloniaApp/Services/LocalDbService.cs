@@ -12,7 +12,8 @@ namespace AndesiteAvaloniaApp.Services
     {
         Task AddAsync(NoteDto noteDto);
         Task DeleteAsync(Guid noteId);
-        Task<List<Models.Note>> GetAllAsync();
+        Task<List<Models.Note>> GetAllNotesAsync();
+        Task<List<Models.Category>> GetAllCategoriesAsync();
         Task<Models.Note?> GetByIdAsync(string noteId);
         Task UpdateContentAsync(Guid noteId, string content);
         Task UpdateTitleAsync(Guid noteId, string title);
@@ -24,7 +25,16 @@ namespace AndesiteAvaloniaApp.Services
     {
         private readonly IDbContextFactory<PotassiumDbContext> _contextFactory = contextFactory;
 
-        public async Task<List<Models.Note>> GetAllAsync()
+        public async Task<List<Models.Category>> GetAllCategoriesAsync()
+        {
+            await using var context = await _contextFactory.CreateDbContextAsync();
+
+            return await context.Categories
+                .AsNoTracking()
+                .ToListAsync();
+        }
+
+        public async Task<List<Models.Note>> GetAllNotesAsync()
         {
             await using var context = await _contextFactory.CreateDbContextAsync();
 
@@ -53,7 +63,7 @@ namespace AndesiteAvaloniaApp.Services
 
             var note = new Models.Note()
             {
-                NoteId = noteDto.NoteId.ToString(),
+                NoteId = noteDto.NoteId.ToString() ?? Guid.NewGuid().ToString(),
                 Title = noteDto.Title,
                 Content = "{}",
                 CategoryId = categoryId,

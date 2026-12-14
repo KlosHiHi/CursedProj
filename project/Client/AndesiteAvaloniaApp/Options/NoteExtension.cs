@@ -74,5 +74,25 @@ namespace AndesiteAvaloniaApp.Options
             public IEnumerable<PresentNote?> ToDtos()
                 => notes.Select(ToDto);
         }
+
+        extension(Models.Note note)
+        {
+            public PresentNote? ToPresent()
+                => note is null ? null : new()
+                {
+                    NoteId = Guid.Parse(note.NoteId),
+                    Title = note.Title,
+                    VisibleContent = AnalyzeContent(note.Content),
+                    JsonContent = note.Content,
+                    CategoryId = note.CategoryId is null ? null : Guid.Parse(note.CategoryId),
+                    IsMerge = false,
+                };
+        }
+
+        extension(IEnumerable<Models.Note> notes)
+        {
+            public IEnumerable<PresentNote?> ToPresents()
+                => notes.Select(ToPresent);
+        }
     }
 }

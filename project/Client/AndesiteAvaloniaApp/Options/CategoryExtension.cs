@@ -1,5 +1,7 @@
-﻿using AndesiteAvaloniaApp.ViewModels;
+﻿using AndesiteAvaloniaApp.Models;
+using AndesiteAvaloniaApp.ViewModels;
 using OxideClassLibrary.DTOs;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -22,6 +24,23 @@ namespace AndesiteAvaloniaApp.Options
         {
             public IEnumerable<PresentCategory?> ToDtos()
                 => categories.Select(ToDto);
+        }
+
+        extension(Category category)
+        {
+            public PresentCategory? ToPresent()
+                => category is null ? null : new()
+                {
+                    CategoryId = Guid.Parse(category.CategoryId),
+                    Name = category.Name,
+                    IconPath = $"avares://AndesiteAvaloniaApp/Assets/Icons/{category.IconName}.svg",
+                };
+        }
+
+        extension(IEnumerable<Category> categories)
+        {
+            public IEnumerable<PresentCategory?> ToPresents()
+                => categories.Select(ToPresent);
         }
     }
 }

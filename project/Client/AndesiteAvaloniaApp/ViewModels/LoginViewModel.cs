@@ -12,6 +12,12 @@ namespace AndesiteAvaloniaApp.ViewModels
         private readonly IAuthService _authservice = authService;
 
         [RelayCommand]
+        private async Task OpenLocal()
+        {
+            _authservice.CompleteWork(null, "create_local");
+        }
+
+        [RelayCommand]
         private async Task OpenWindow(string name)
         {
             var windowPathString = $"AndesiteAvaloniaApp.Views.{name}Window";

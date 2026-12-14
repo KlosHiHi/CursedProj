@@ -32,13 +32,16 @@ namespace AndesiteAvaloniaApp
 
         public string? GetUserId()
         {
-            var jwtToken = new JwtSecurityTokenHandler().ReadJwtToken(_token);
+            if (String.IsNullOrWhiteSpace(Token))
+                return String.Empty;
+
+            var jwtToken = new JwtSecurityTokenHandler().ReadJwtToken(Token);
 
             var claims = jwtToken.Claims;
             var userId = jwtToken.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
 
-            return userId is null 
-                ? null 
+            return userId is null
+                ? null
                 : userId;
         }
 
