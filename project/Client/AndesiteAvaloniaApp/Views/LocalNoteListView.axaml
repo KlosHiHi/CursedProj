@@ -35,7 +35,14 @@
 
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <controls:NoteView/>
+                            <Border>
+								<Border.ContextMenu>
+									<ContextMenu DataContext="{Binding}" IsVisible="{Binding !IsViewer}">
+										<MenuItem Header="Экспортировать запись" IsVisible="{Binding !IsCommented}" Tag="SetComment" Command="{Binding $parent[ContextMenu].DataContext.ExportNoteCommand}" CommandParameter="{Binding $self.Tag}"/>
+									</ContextMenu>
+								</Border.ContextMenu>
+								<controls:LocalNoteView/>
+							</Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
 

@@ -1,4 +1,8 @@
-﻿using AndesiteAvaloniaApp.ViewModels;
+﻿using AndesiteAvaloniaApp.Helpers;
+using AndesiteAvaloniaApp.Helpers.NoteExporter;
+using AndesiteAvaloniaApp.Services;
+using AndesiteAvaloniaApp.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
 using OxideClassLibrary.DTOs;
 using System;
 using System.Collections.Generic;
@@ -48,17 +52,12 @@ namespace AndesiteAvaloniaApp.Options
             return result.ToString().Trim();
         }
 
-        private static bool DefineMerge(Guid noteId, DateTime serverChangeTime)
-        {
-
-
-            return false;
-        }
-
         extension(NoteDto note)
         {
             public PresentNote? ToDto()
-                => note is null ? null : new()
+                => note is null ? null : new(ServiceLocator.ServiceProvider.GetRequiredService<INoteNavigationService>(), 
+                    ServiceLocator.ServiceProvider.GetRequiredService<INoteExporter>(),
+                    ServiceLocator.ServiceProvider.GetRequiredService<ILocalDbService>())
                 {
                     NoteId = note.NoteId,
                     Title = note.Title,
@@ -66,7 +65,30 @@ namespace AndesiteAvaloniaApp.Options
                     JsonContent = note.Content,
                     CategoryId = note.CategoryId,
                     Role = note.Role,
-                    IsMerge = DefineMerge(note.NoteId, note.LastChangeTime),
+                    IsMerge = false,
+                    CreationTime = note.CreationTime,
+                    LastChangeTime = note.LastChangeTime,
+                    IsCommented = note.IsCommented,
+                    IsViewer = note.Role == "Зритель",
+                    Category = null,
+                };
+
+            public LocalPresentNote? ToLocal()
+                => note is null ? null : new(
+                    ServiceLocator.ServiceProvider.GetRequiredService<INoteExporter>(),
+                    ServiceLocator.ServiceProvider.GetRequiredService<ILocalDbService>())
+                {
+                    NoteId = note.NoteId,
+                    Title = note.Title,
+                    VisibleContent = AnalyzeContent(note.Content),
+                    JsonContent = note.Content,
+                    CategoryId = note.CategoryId,
+                    Role = note.Role,
+                    CreationTime = note.CreationTime,
+                    LastChangeTime = note.LastChangeTime,
+                    IsCommented = note.IsCommented,
+                    IsViewer = note.Role == "Зритель",
+                    Category = null,
                 };
         }
 
@@ -74,26 +96,31 @@ namespace AndesiteAvaloniaApp.Options
         {
             public IEnumerable<PresentNote?> ToDtos()
                 => notes.Select(ToDto);
+
+
+            public IEnumerable<LocalPresentNote?> ToLocals()
+                => notes.Select(ToLocal);
         }
 
         extension(Models.Note note)
         {
-            public PresentNote? ToPresent()
-                => note is null ? null : new()
+            public LocalPresentNote? ToPresent()
+                => note is null ? null : new( 
+                    ServiceLocator.ServiceProvider.GetRequiredService<INoteExporter>(),
+                    ServiceLocator.ServiceProvider.GetRequiredService<ILocalDbService>())
                 {
                     NoteId = Guid.Parse(note.NoteId),
                     Title = note.Title,
-                    VisibleContent = AnalyzeContent(note.Content),
+                    VisibleContent = AnalyzeContent(JsonHelper.NormalizeJson(note.Content)),
                     JsonContent = note.Content,
                     CategoryId = note.CategoryId is null ? null : Guid.Parse(note.CategoryId),
                     Role = "Владелец",
-                    IsMerge = false,
                 };
         }
 
         extension(IEnumerable<Models.Note> notes)
         {
-            public IEnumerable<PresentNote?> ToPresents()
+            public IEnumerable<LocalPresentNote?> ToPresents()
                 => notes.Select(ToPresent);
         }
     }

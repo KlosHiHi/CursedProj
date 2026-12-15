@@ -29,6 +29,7 @@ namespace AndesiteAvaloniaApp.ViewModels
 
         private readonly INoteHelpService _noteHelpService;
         private readonly ILocalDbService _localDbService;
+        private readonly IEditProfileService _editService;
 
 
         [ObservableProperty]
@@ -61,13 +62,14 @@ namespace AndesiteAvaloniaApp.ViewModels
         [ObservableProperty]
         private Bitmap? _menuImage = _closeImage;
 
-        public LocalMenuViewModel(INoteHelpService helpService, ILocalDbService localDbService)
+        public LocalMenuViewModel(INoteHelpService helpService, ILocalDbService localDbService, IEditProfileService editService)
         {
             OnLoadEditor += MenuViewModel_OnLoadEditor;
             OnCloseEditor += MenuViewModel_OnCloseEditor;
 
             _noteHelpService = helpService;
             _localDbService = localDbService;
+            _editService = editService;
 
             var noteEditorService = ServiceLocator.ServiceProvider.GetRequiredService<ILocalNoteNavigationService>();
             noteEditorService.OnLoadEditor = OnLoadEditor;
@@ -137,6 +139,13 @@ namespace AndesiteAvaloniaApp.ViewModels
             MenuPanelWidth = IsOpen ? _menuPanelCloseWidth : _menuPanelOpenWidth;
 
             IsOpen = !IsOpen;
+        }
+
+        [RelayCommand]
+        private void OpenLogIn()
+        {
+
+            _editService.CloseSession();
         }
 
         [RelayCommand]

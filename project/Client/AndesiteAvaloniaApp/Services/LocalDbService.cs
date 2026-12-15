@@ -10,13 +10,14 @@ namespace AndesiteAvaloniaApp.Services
 
     public interface ILocalDbService
     {
-        Task AddAsync(NoteDto noteDto);
+        Task AddNoteAsync(NoteDto noteDto);
         Task DeleteAsync(Guid noteId);
         Task<List<Models.Note>> GetAllNotesAsync();
         Task<List<Models.Category>> GetAllCategoriesAsync();
-        Task<Models.Note?> GetByIdAsync(string noteId);
-        Task UpdateContentAsync(Guid noteId, string content);
-        Task UpdateTitleAsync(Guid noteId, string title);
+        Task<Models.Category?> GetCategoryByIdAsync(string categoryId);
+        Task<Models.Note?> GetNoteByIdAsync(string noteId);
+        Task UpdateNoteContentAsync(Guid noteId, string content);
+        Task UpdateNoteTitleAsync(Guid noteId, string title);
         Task SyncNotesAsync(List<NoteDto> serverNotes, string type);
         Task SyncCategoriesAsync(List<CategoryDto> categories);
     }
@@ -34,6 +35,18 @@ namespace AndesiteAvaloniaApp.Services
                 .ToListAsync();
         }
 
+
+        public async Task<Models.Category?> GetCategoryByIdAsync(string categoryId)
+        {
+            await using var context = await _contextFactory.CreateDbContextAsync();
+
+            var category = await context.Categories
+                .AsNoTracking()
+                .FirstOrDefaultAsync(n => n.CategoryId == categoryId);
+
+            return category is null ? null : category;
+        }
+
         public async Task<List<Models.Note>> GetAllNotesAsync()
         {
             await using var context = await _contextFactory.CreateDbContextAsync();
@@ -44,7 +57,7 @@ namespace AndesiteAvaloniaApp.Services
                 .ToListAsync();
         }
 
-        public async Task<Models.Note?> GetByIdAsync(string noteId)
+        public async Task<Models.Note?> GetNoteByIdAsync(string noteId)
         {
             await using var context = await _contextFactory.CreateDbContextAsync();
 
@@ -56,7 +69,7 @@ namespace AndesiteAvaloniaApp.Services
             return note is null ? null : note;
         }
 
-        public async Task AddAsync(NoteDto noteDto)
+        public async Task AddNoteAsync(NoteDto noteDto)
         {
             await using var context = await _contextFactory.CreateDbContextAsync();
             var categoryId = noteDto.CategoryId?.ToString();
@@ -78,8 +91,22 @@ namespace AndesiteAvaloniaApp.Services
 
             await context.SaveChangesAsync();
         }
+        public async Task UpdateCategoryAsync(Guid categoryId, Models.Category categoryData)
+        {
+            await using var context = await _contextFactory.CreateDbContextAsync();
 
-        public async Task UpdateTitleAsync(Guid noteId, string title)
+            var category = await context.Categories.FirstOrDefaultAsync(n => n.CategoryId == categoryId.ToString());
+
+            if (category is null)
+                return;
+
+            category.Name = categoryData.Name;
+            category.IconName = categoryData.IconName;
+
+            await context.SaveChangesAsync();
+        }
+
+        public async Task UpdateNoteTitleAsync(Guid noteId, string title)
         {
             await using var context = await _contextFactory.CreateDbContextAsync();
 
@@ -89,12 +116,13 @@ namespace AndesiteAvaloniaApp.Services
                 return;
 
             note.Title = title;
+            note.LastChangeTime = DateTime.UtcNow.ToString();
 
             context.Notes.Update(note);
             await context.SaveChangesAsync();
         }
 
-        public async Task UpdateContentAsync(Guid noteId, string content)
+        public async Task UpdateNoteContentAsync(Guid noteId, string content)
         {
             await using var context = await _contextFactory.CreateDbContextAsync();
             var note = await context.Notes.FirstOrDefaultAsync(n => n.NoteId == noteId.ToString());
@@ -103,9 +131,9 @@ namespace AndesiteAvaloniaApp.Services
                 return;
 
             note.Content = content;
+            note.LastChangeTime = DateTime.UtcNow.ToString();
 
             context.Notes.Update(note);
-
             await context.SaveChangesAsync();
         }
 

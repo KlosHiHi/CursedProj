@@ -26,7 +26,20 @@
 		  <DockPanel Name="MenuDockePanel" DockPanel.Dock="Left" Background="{DynamicResource Surface}" Width="{Binding MenuPanelWidth}">  
       
 			<Border Classes="menu_part" DockPanel.Dock="Bottom">
-				<StackPanel>
+				<StackPanel>				
+
+					<StackPanel Classes="menu_button" >
+
+						  <i:Interaction.Behaviors>
+							  <ia:EventTriggerBehavior EventName="PointerPressed">
+								  <ia:InvokeCommandAction Command="{Binding OpenLogInCommand}"/>
+							  </ia:EventTriggerBehavior>
+						  </i:Interaction.Behaviors>
+					  
+						  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/person.svg"/>
+						  <TextBlock Text="Войти" IsVisible="{Binding IsOpen}"/>
+					  </StackPanel>
+
 					  <StackPanel Classes="menu_button" Name="Archive">
 
 						  <i:Interaction.Behaviors>

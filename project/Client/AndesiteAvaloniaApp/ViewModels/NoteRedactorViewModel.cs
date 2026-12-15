@@ -69,7 +69,7 @@ namespace AndesiteAvaloniaApp.ViewModels
             if (String.IsNullOrWhiteSpace(newTitle))
                 return;
 
-            await _localDbService.UpdateTitleAsync(CurrentNote.NoteId, newTitle);
+            await _localDbService.UpdateNoteTitleAsync(CurrentNote.NoteId, newTitle);
             await SaveChangesAsync(newTitle, "Title");
         }
 
@@ -83,7 +83,7 @@ namespace AndesiteAvaloniaApp.ViewModels
                 if (content != null)
                     CurrentNote.Content = content;
 
-                await _localDbService.UpdateContentAsync(CurrentNote.NoteId, CurrentNote.Content);
+                await _localDbService.UpdateNoteContentAsync(CurrentNote.NoteId, CurrentNote.Content);
                 await SaveChangesAsync(CurrentNote.Content, "Content");
             }
 

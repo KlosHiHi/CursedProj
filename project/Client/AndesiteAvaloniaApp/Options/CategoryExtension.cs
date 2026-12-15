@@ -16,7 +16,7 @@ namespace AndesiteAvaloniaApp.Options
                 {
                     CategoryId = category.CategoryId,
                     Name = category.Name,
-                    IconPath = $"avares://AndesiteAvaloniaApp/Assets/Icons/{category.IconName}.svg",
+                    IconPath = $"avares://AndesiteAvaloniaApp/Assets/Icons/categories/{category.IconName}.svg",
                 };
         }
 
@@ -33,7 +33,7 @@ namespace AndesiteAvaloniaApp.Options
                 {
                     CategoryId = Guid.Parse(category.CategoryId),
                     Name = category.Name,
-                    IconPath = $"avares://AndesiteAvaloniaApp/Assets/Icons/{category.IconName}.svg",
+                    IconPath = $"avares://AndesiteAvaloniaApp/Assets/Icons/categories/{category.IconName}.svg",
                 };
         }
 

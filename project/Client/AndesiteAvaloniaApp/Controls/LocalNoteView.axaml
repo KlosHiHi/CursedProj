@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AndesiteAvaloniaApp.Controls.LocalNoteView"
+             
+             x:DataType="vm:LocalPresentNote"
+
+			 xmlns:i="using:Avalonia.Xaml.Interactivity"
+			 xmlns:ia="using:Avalonia.Xaml.Interactions.Core"
+
+             xmlns:vm="using:AndesiteAvaloniaApp.ViewModels"
+             xmlns:help="using:AndesiteAvaloniaApp.Helpers"
+             >
+    <i:Interaction.Behaviors>
+        <ia:EventTriggerBehavior EventName="Loaded">
+			<ia:InvokeCommandAction Command="{Binding LoadDataCommand}"/>
+		</ia:EventTriggerBehavior>
+	</i:Interaction.Behaviors>
+
+	<Design.DataContext>
+		<vm:LocalPresentNote/>
+	</Design.DataContext>
+
+    <Border Classes="note_card" BorderThickness="1">        
+        <Grid>
+            <StackPanel Spacing="15">
+                <Grid RowDefinitions="Auto,*">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="{Binding Title}" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource Accent}" TextTrimming="CharacterEllipsis"/>
+
+                        <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/viewer_mode.svg" Grid.Column="1" Width="30" Height="30" Margin="8,0,0,0" IsVisible="{Binding IsViewer}"/>
+                    </Grid>
+
+                    <TextBlock Grid.Row="1" Margin="0,20,0,0" Text="{Binding VisibleContent}" TextWrapping="Wrap" MaxLines="12" Foreground="{DynamicResource TextPrimary}"/>
+
+                    <Button Grid.RowSpan="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="32" Height="32" Padding="5" IsVisible="{Binding !IsViewer}">
+                        <help:SvgImage Source="{Binding Category.IconPath}" Width="25" Height="25"/>
+                    </Button>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

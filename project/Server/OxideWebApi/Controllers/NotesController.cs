@@ -90,7 +90,7 @@ public class NotesController(INotesService service) : ControllerBase
     }
 
     //[Authorize]
-    [HttpPut("SetComment/noteid={noteid}")]
+    [HttpDelete("SetComment/noteid={noteid}")]
     public async Task<IActionResult> ChangeNoteComment(Guid? noteid)
     {
         var result = await _notesService.ChangeNoteState(noteid, NoteState.ChangeComment);

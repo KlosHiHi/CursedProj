@@ -21,7 +21,7 @@ namespace AndesiteAvaloniaApp.Services
         Task ChangePasswordAsync(string oldPassword, string newPassword);
         Task DeleteAccountAsync();
     }
-    public class EditProfileService() : IEditProfileService
+    public class EditProfileService : IEditProfileService
     {
         public Action LogoutAction { get; set; } = null!;
 

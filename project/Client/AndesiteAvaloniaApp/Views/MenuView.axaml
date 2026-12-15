@@ -101,7 +101,8 @@
 							  </Button>
 						  </TextBox.InnerRightContent>
 					  </TextBox>
-					  
+					  <Border/>
+					  <!--
 					  <Border Classes="category">
 						  <StackPanel>
 							  <DockPanel>
@@ -146,7 +147,7 @@
 
 							  </DockPanel>
 						  </StackPanel>
-					  </Border>
+					  </Border>-->
 
 				  </DockPanel>
 			  </DockPanel>

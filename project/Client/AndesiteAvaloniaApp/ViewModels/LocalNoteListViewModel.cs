@@ -23,10 +23,10 @@ namespace AndesiteAvaloniaApp.ViewModels
         private readonly ILocalDbService _localDbService;
 
         [ObservableProperty]
-        private List<PresentNote> _notes = [];
+        private List<LocalPresentNote> _notes = [];
 
         [ObservableProperty]
-        private List<PresentNote> _filteredNotes = [];
+        private List<LocalPresentNote> _filteredNotes = [];
 
         [ObservableProperty]
         private List<PresentCategory> _userCategories = [];
@@ -63,7 +63,7 @@ namespace AndesiteAvaloniaApp.ViewModels
         {
             var selectedCatIds = _noteHelpService.SelectedCategories;
             var title = _noteHelpService.NoteTitleFilterName;
-            var filtered = new List<PresentNote>();
+            var filtered = new List<LocalPresentNote>();
 
             if (String.IsNullOrEmpty(title))
                 filtered = Notes;
@@ -110,7 +110,7 @@ namespace AndesiteAvaloniaApp.ViewModels
                 IsCommented = false,
             };
 
-            await _localDbService.AddAsync(note);
+            await _localDbService.AddNoteAsync(note);
             StopAddNote();
         }
 
@@ -132,7 +132,7 @@ namespace AndesiteAvaloniaApp.ViewModels
             }
         }
 
-        private static List<PresentNote> FormatData(List<Models.Note> notesDto)
+        private static List<LocalPresentNote> FormatData(List<Models.Note> notesDto)
         {
             var presentNotes = notesDto.ToPresents();
             return presentNotes.ToList()!;
@@ -147,13 +147,18 @@ namespace AndesiteAvaloniaApp.ViewModels
                 {
                     if (e.Source is Border border)
                     {
-                        var selectNote = border.DataContext as PresentNote;
+                        var selectNote = border.DataContext as LocalPresentNote;
 
                         var note = new NoteDto()
                         {
                             NoteId = selectNote!.NoteId,
                             Title = selectNote.Title,
                             Content = selectNote.JsonContent,
+                            LastChangeTime = selectNote.LastChangeTime,
+                            CategoryId = selectNote.CategoryId,
+                            Role = selectNote.Role,
+                            CreationTime = selectNote.CreationTime,
+                            IsCommented = selectNote.IsCommented,
                         };
 
                         _noteNavigationService.OpenEditorPage(note);

@@ -1,5 +1,6 @@
 ﻿using AndesiteAvaloniaApp.Contexts;
 using AndesiteAvaloniaApp.Helpers;
+using AndesiteAvaloniaApp.Helpers.NoteExporter;
 using AndesiteAvaloniaApp.Services;
 using AndesiteAvaloniaApp.ViewModels;
 using Microsoft.EntityFrameworkCore;
@@ -26,6 +27,7 @@ namespace AndesiteAvaloniaApp
                 .AddTransient<RegisterWindowViewModel>()
                 
                 .AddTransient<PresentNote>()
+                .AddTransient<LocalPresentNote>()
 
                 .AddScoped<NoteListViewModel>()
                 .AddScoped<ProfileViewModel>()
@@ -44,6 +46,7 @@ namespace AndesiteAvaloniaApp
                 .AddScoped<IEditProfileService, EditProfileService>()
                 .AddScoped<INoteNavigationService, NoteNavigationService>()
                 .AddScoped<INoteHelpService, NoteHelpService>()
+                .AddScoped<INoteExporter, NoteExporterService>()
 
                 .AddScoped<ILocalDbService, LocalDbService>()
 

@@ -4,8 +4,9 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ExCSS;
+using Microsoft.AspNetCore.Http;
 using OxideClassLibrary.DTOs;
-using OxideClassLibrary.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -16,48 +17,6 @@ using System.Threading.Tasks;
 
 namespace AndesiteAvaloniaApp.ViewModels
 {
-    public partial class PresentNote : ViewModelBase
-    {
-        public Guid NoteId { get; set; }
-        public string Title { get; set; } = null!;
-        public string VisibleContent { get; set; } = null!;
-        public string JsonContent { get; set; } = null!;
-        public Guid? CategoryId { get; set; }
-        public string Role { get; set; } = null!;
-        public bool IsMerge { get; set; }
-
-
-        [RelayCommand]
-        private async Task ChangeNoteState(string stateType)
-        {
-            string url = $"Notes/{stateType}/noteid={NoteId}​";
-
-            try
-            {
-                var response = await HttpClientOption.Client.DeleteAsync(url)
-                    ?? throw new NotImplementedException();
-
-                response.EnsureSuccessStatusCode();
-
-                switch (response.StatusCode)
-                {
-                    case HttpStatusCode.OK:
-                        await MessageBoxService.ShowSimpleMessageBox("Состояние записи успешно изменено", MsgBoxType.Success);
-                        break;
-                    case HttpStatusCode.BadRequest:
-                        await MessageBoxService.ShowSimpleMessageBox("При добавлении произошла ошибка", MsgBoxType.Error, "Ошибка запроса");
-                        break;
-                    case HttpStatusCode.NotFound:
-                        await MessageBoxService.ShowSimpleMessageBox("При добавлении произошла ошибка", MsgBoxType.Error, "Не найден");
-                        break;
-                }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"[{ex.GetType()}] - {ex.Message}, {ex.Data}");
-            }
-        }
-    }
 
     public partial class NoteListViewModel : ViewModelBase
     {
@@ -149,7 +108,7 @@ namespace AndesiteAvaloniaApp.ViewModels
                 return;
             }
 
-            await _localDbService.AddAsync(note);
+            await _localDbService.AddNoteAsync(note);
         }
 
         private async Task<NoteDto?> PostNoteAsync()
@@ -243,6 +202,10 @@ namespace AndesiteAvaloniaApp.ViewModels
                             Title = selectNote.Title,
                             Content = selectNote.JsonContent,
                             Role = selectNote.Role,
+                            IsCommented = selectNote.IsCommented,
+                            CategoryId = selectNote.CategoryId,
+                            LastChangeTime = selectNote.LastChangeTime,
+                            CreationTime = selectNote.CreationTime,
                         };
 
                         _noteNavigationService.OpenEditorPage(note);

@@ -35,13 +35,14 @@
                         <DataTemplate>
 							<Border>
 								<Border.ContextMenu>
-									<ContextMenu DataContext="{Binding}">
-										<MenuItem Header="Архивировать запись" Tag="Archive" Command="{Binding ChangeNoteStateCommand}" CommandParameter="{Binding $self.Tag}"/>
-										<MenuItem Header="Отправить запись в мусорку" Tag="Trash" Command="{Binding ChangeNoteStateCommand}" CommandParameter="{Binding $self.Tag}"/>
-										<MenuItem Header="Отозвать доступ к записи" Tag="ClearCategory" Command="{Binding ChangeNoteStateCommand}" CommandParameter="{Binding $self.Tag}"/>
+									<ContextMenu DataContext="{Binding}" IsVisible="{Binding !IsViewer}">
+										<MenuItem Header="Архивировать запись" Tag="Archive" Command="{Binding $parent[ContextMenu].DataContext.ChangeNoteStateCommand}" CommandParameter="{Binding $self.Tag}"/>
+										<MenuItem Header="Отправить запись в мусорку" Tag="Trash" Command="{Binding $parent[ContextMenu].DataContext.ChangeNoteStateCommand}" CommandParameter="{Binding $self.Tag}"/>
+										<MenuItem Header="Включить комментарии" IsVisible="{Binding IsCommented}" Tag="SetComment" Command="{Binding $parent[ContextMenu].DataContext.ChangeNoteStateCommand}" CommandParameter="{Binding $self.Tag}"/>
+										<MenuItem Header="Отключить комментарии" IsVisible="{Binding !IsCommented}" Tag="SetComment" Command="{Binding $parent[ContextMenu].DataContext.ChangeNoteStateCommand}" CommandParameter="{Binding $self.Tag}"/>
+										<MenuItem Header="Экспортировать запись" IsVisible="{Binding !IsCommented}" Command="{Binding $parent[ContextMenu].DataContext.ExportNoteCommand}" CommandParameter="{Binding $self.Tag}"/>
 									</ContextMenu>
 								</Border.ContextMenu>
-								
 								<controls:NoteView/>
 							</Border>
                         </DataTemplate>
@@ -52,7 +53,7 @@
                 <TextBlock Classes="message" Text="Записей не найдено" IsVisible="{Binding IsListEmpty}"/>
 
             </Panel>
-        </ScrollViewer>        
+        </ScrollViewer>
 
 	    <Border Classes="shadow" IsVisible="{Binding IsAdd}" ZIndex="1">			
 	        <i:Interaction.Behaviors>
