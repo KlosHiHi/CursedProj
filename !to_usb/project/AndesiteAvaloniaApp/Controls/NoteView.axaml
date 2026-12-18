@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 xmlns:i="using:Avalonia.Xaml.Interactivity"
+			 xmlns:ia="using:Avalonia.Xaml.Interactions.Core"
+             x:Class="AndesiteAvaloniaApp.Controls.NoteView"
+             xmlns:vm="using:AndesiteAvaloniaApp.ViewModels"
+             x:DataType="vm:PresentNote"
+             xmlns:help="using:AndesiteAvaloniaApp.Helpers"
+             >
+    
+	<i:Interaction.Behaviors>
+		<ia:EventTriggerBehavior EventName="Loaded">
+			<ia:InvokeCommandAction Command="{Binding DefineMergeCommand}"/>
+		</ia:EventTriggerBehavior>
+	</i:Interaction.Behaviors>
+
+	<Design.DataContext>
+		<vm:PresentNote/>
+	</Design.DataContext>
+
+    <Border Classes="note_card" BorderThickness="1">
+        <i:Interaction.Behaviors>
+            <ia:DataTriggerBehavior Binding="{Binding IsMerge}" Value="True">
+                <ia:ChangePropertyAction  PropertyName="BorderBrush" Value="{DynamicResource SecondAccent}"/>
+                <ia:ChangePropertyAction PropertyName="BorderThickness" Value="3"/>
+            </ia:DataTriggerBehavior>
+            <ia:DataTriggerBehavior Binding="{Binding IsMerge}" Value="False">
+                <ia:ChangePropertyAction PropertyName="BorderThickness" Value="0"/>
+            </ia:DataTriggerBehavior>
+        </i:Interaction.Behaviors>
+        
+        <Grid>
+            <Grid>
+                <StackPanel Spacing="15" IsVisible="{Binding !IsConflictResolved}">
+                    <Grid RowDefinitions="Auto,*">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="{Binding Title}" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource Accent}" TextTrimming="CharacterEllipsis"/>
+
+                            <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/viewer_mode.svg" Grid.Column="1" Width="30" Height="30" Margin="8,0,0,0" IsVisible="{Binding IsViewer}"/>
+                        </Grid>
+
+                        <TextBlock Grid.Row="1" Margin="0,20,0,0" Text="{Binding VisibleContent}" TextWrapping="Wrap" MaxLines="12" Foreground="{DynamicResource TextPrimary}"/>
+
+                        <Button Grid.RowSpan="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="32" Height="32" Padding="5" IsVisible="{Binding !IsViewer}">
+                            <help:SvgImage Source="{Binding Category.IconPath}" Width="25" Height="25"/>
+                        </Button>
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel Spacing="20"  IsVisible="{Binding IsConflictResolved}">
+                    <TextBlock Text="КОНФЛИКТ СЛИЯНИЯ"  FontSize="20" FontWeight="Bold" Foreground="Orange"/>
+
+                    <TextBlock Text="Выберите действие с этой заметкой. (Загрузить локальные изменения?)" TextWrapping="Wrap"/>
+
+                    <StackPanel Orientation="Horizontal"  Spacing="12">
+                        <Button Content="Принять" Command="{Binding AccpetMergeCommand}" Classes="accent"/>
+
+                        <Button Content="Отклонить" Command="{Binding RejectMergeCommand}" Classes="secondary"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <Button Width="25" Height="25" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-10,-10,0"
+                    CornerRadius="50"  Background="Transparent" IsVisible="{Binding IsMerge}" BorderBrush="{DynamicResource SecondAccent}" 
+                    Command="{Binding ChangeConflictStateCommand}">
+                <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/exclamation.svg" Width="25" Height="25"/>
+            </Button>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,61 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="using:AndesiteAvaloniaApp.ViewModels"
+             x:DataType="vm:ArchiveViewModel"
+             x:Class="AndesiteAvaloniaApp.Views.ArchiveView"
+			 xmlns:i="using:Avalonia.Xaml.Interactivity"
+			 xmlns:ia="using:Avalonia.Xaml.Interactions.Core"
+			 
+             xmlns:controls="using:AndesiteAvaloniaApp.Controls"
+             xmlns:help="using:AndesiteAvaloniaApp.Helpers"
+			 >    
+
+	<i:Interaction.Behaviors>
+		<ia:EventTriggerBehavior EventName="Loaded">
+			<ia:InvokeCommandAction Command="{Binding LoadTrashNotesCommand}"/>
+		</ia:EventTriggerBehavior>
+	</i:Interaction.Behaviors>
+
+	<Design.DataContext>
+		<vm:ArchiveViewModel/>
+	</Design.DataContext>
+	
+  <Grid RowDefinitions="Auto,*">
+
+	  <TextBox Text="{Binding SearchText}" PlaceholderText="Название..." Margin="5" VerticalContentAlignment="Center">
+			<TextBox.InnerRightContent>
+				<Button Command="{Binding FilterNotesCommand}"
+						Background="Transparent" BorderThickness="0" Padding="4">
+                    <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/check.svg" Width="25" Height="25"/>
+                </Button>
+			</TextBox.InnerRightContent>
+		</TextBox>
+
+        <ScrollViewer Grid.Row="1">
+            <Panel>
+                <ItemsControl ItemsSource="{Binding FilteredNotes}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+							<Border>
+								<Border.ContextMenu>
+									<ContextMenu DataContext="{Binding}">
+										<MenuItem Header="Вернуть запись из архива" Tag="Return" Command="{Binding $parent[ContextMenu].DataContext.ChangeNoteStateCommand}" CommandParameter="{Binding $self.Tag}"/>
+										<MenuItem Header="Экспортировать запись" IsVisible="{Binding !IsCommented}" Command="{Binding $parent[ContextMenu].DataContext.ExportNoteCommand}" CommandParameter="{Binding $self.Tag}"/>
+									</ContextMenu>
+								</Border.ContextMenu>
+								<controls:NoteView/>
+							</Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+
+                </ItemsControl>
+
+                <TextBlock Classes="message" Text="Записей не найдено" IsVisible="{Binding IsListEmpty}"/>
+
+            </Panel>
+        </ScrollViewer>
+    </Grid>  
+</UserControl>

@@ -1,0 +1,113 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="using:AndesiteAvaloniaApp.ViewModels"
+             x:DataType="vm:ProfileViewModel"
+             x:Class="AndesiteAvaloniaApp.Views.ProfileView"
+			 xmlns:i="using:Avalonia.Xaml.Interactivity"
+			 xmlns:ia="using:Avalonia.Xaml.Interactions.Core"
+             >
+    <i:Interaction.Behaviors>
+        <ia:EventTriggerBehavior EventName="Loaded">
+			<ia:InvokeCommandAction Command="{Binding LoadDataCommand}"/>
+		</ia:EventTriggerBehavior>
+	</i:Interaction.Behaviors>
+
+	<Design.DataContext>
+		<vm:ProfileViewModel/>
+	</Design.DataContext>
+	<Grid RowDefinitions="Auto,*" Margin="32">
+    
+    <StackPanel Grid.Row="0" Spacing="24" Margin="0,0,0,24">
+        <StackPanel Spacing="5">
+            <TextBlock Text="Профиль" FontSize="28"/>
+            <TextBlock Text="Управление личными данными и аккаунтом" Opacity="0.6"/>
+        </StackPanel>
+
+        <Separator/>
+
+        <Border Classes="settings-card">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="{Binding UserData.Login}" FontSize="23"/>
+                    <TextBlock Text="{Binding UserData.Email}" Opacity="0.6"/>
+                    
+                    <Border CornerRadius="6" Padding="8,4" HorizontalAlignment="Left" Classes.inactive="{Binding !UserData.IsVerify}">
+
+                        <Border.Styles>
+                            <Style Selector="Border">
+                                <Setter Property="Background" Value="#006971" />
+                            </Style>
+                            <Style Selector="Border.inactive">
+                                <Setter Property="Background" Value="#ba1a1a" />
+                            </Style>
+                        </Border.Styles>
+
+                        <TextBlock Foreground="White" FontSize="11" Classes.inactive="{Binding !UserData.IsVerify}">
+                            <TextBlock.Styles>
+                                <Style Selector="TextBlock">
+                                    <Setter Property="Text" Value="Аккаунт активен" />
+                                </Style>
+                                <Style Selector="TextBlock.inactive">
+                                    <Setter Property="Text" Value="Аккаунт не подтверждён"/>
+                                </Style>
+                            </TextBlock.Styles>
+                        </TextBlock>
+
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                    <TextBlock Text="Дата регистрации" Opacity="0.6" HorizontalAlignment="Right"/>
+                    <TextBlock Text="{Binding UserData.CreateTime, StringFormat='dd MMMM yyyy'}" HorizontalAlignment="Right"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </StackPanel>
+
+    <TabControl Grid.Row="1">
+        <TabItem Header="Данные профиля">
+            <ScrollViewer>
+                <StackPanel Spacing="12" Margin="0,16,0,0">
+                    <Border>
+                        <StackPanel Spacing="16">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Логин" FontSize="12" Opacity="0.6"/>
+                                <TextBox Text="{Binding NewLogin}"/>
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Электронная почта" FontSize="12" Opacity="0.6"/>
+                                <TextBox Text="{Binding NewEmail}"/>
+                            </StackPanel>
+
+                            <Button Classes="standart" Command="{Binding ChangeDataCommand}" Content="Изменить данные" HorizontalAlignment="Stretch"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="Управление аккаунтом">
+            <ScrollViewer>
+                <StackPanel Spacing="12" Margin="0,16,0,0">
+                    <Border>
+                        <StackPanel Spacing="12">
+                            <Button Classes="standart" Command="{Binding ChangePasswordCommand}" Content="Изменить пароль" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"/>
+                            
+                            <Button Classes="standart" Command="{Binding LogOutCommand}" Content="Выйти из аккаунта"  HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"/>
+                            
+                            <Separator Margin="0,8"/>
+                            
+                            <Button Classes="standart" Command="{Binding DeleteAccountCommand}" Foreground="Red" Content="Удалить аккаунт" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+    </TabControl>
+</Grid>
+</UserControl>

@@ -1,0 +1,106 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="using:AndesiteAvaloniaApp.ViewModels"
+             x:DataType="vm:SettingViewModel"
+             x:Class="AndesiteAvaloniaApp.Views.SettingView">
+
+	<Design.DataContext>
+		<vm:SettingViewModel/>
+	</Design.DataContext>
+	
+   <ScrollViewer>
+        <StackPanel Spacing="24" Margin="32">
+
+            <StackPanel Spacing="5">
+                <TextBlock Text="Настройки" FontSize="28"/>
+                <TextBlock Text="Настройте приложение под себя" Opacity="0.6"/>
+            </StackPanel>
+
+            <StackPanel Spacing="12">
+                <TextBlock Text="Внешний вид" FontWeight="SemiBold" FontSize="18"/>
+
+                <Border>
+                    <StackPanel Spacing="16">
+
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="Тема оформления"/>
+                            <TextBlock Text="Выберите внешний вид приложения" Opacity="0.6" FontSize="12"/>
+                        </StackPanel>
+
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                            <RadioButton Grid.Column="0" GroupName="Theme" Tag="light" Command="{Binding ChangeAppThemeCommand}" CommandParameter="{Binding $self.Tag}"
+                                         Content="Светлая" HorizontalContentAlignment="Center"/>
+
+                            <RadioButton Grid.Column="1"  GroupName="Theme" Tag="dark" Command="{Binding ChangeAppThemeCommand}" CommandParameter="{Binding $self.Tag}"
+                                         Content="Тёмная" HorizontalContentAlignment="Center"/>
+
+                            <RadioButton Grid.Column="2" GroupName="Theme" Tag="default" Command="{Binding ChangeAppThemeCommand}" CommandParameter="{Binding $self.Tag}"
+                                         IsChecked="True" Content="Системная" HorizontalContentAlignment="Center"/>
+                        </Grid>
+
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            
+            <StackPanel Spacing="12">
+                <TextBlock Text="Поведение приложения" FontSize="18" FontWeight="SemiBold"/>
+
+                <Border>
+                    <StackPanel Spacing="16">
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Запускать вместе с системой"/>
+                                <TextBlock Text="Автоматический запуск приложения" FontSize="12" Opacity="0.6"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="1"/>
+                        </Grid>
+
+                        <Separator/>
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Подтверждать удаление"/>
+                                <TextBlock Text="Запрашивать подтверждение перед удалением" FontSize="12" Opacity="0.6"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="1" IsChecked="False"/>
+                        </Grid>
+
+                        <Separator/>
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Автоматическое сохранение"/>
+                                <TextBlock Text="Сохранять изменения при редактировании" FontSize="12" Opacity="0.6"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="1" IsChecked="True"/>
+                        </Grid>
+
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Spacing="12">
+                <TextBlock Text="Хранилище" FontSize="18"  FontWeight="SemiBold"/>
+
+                <Border>
+                    <StackPanel Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="Локальная база данных"/>
+                            <TextBlock Grid.Column="1" Text="SQLite" Opacity="0.6"/>
+                        </Grid>
+
+                        <TextBlock Text="Заметки и настройки хранятся локально на этом устройстве." FontSize="12" Opacity="0.6"  TextWrapping="Wrap"/>
+
+                        <Button Classes="standart" Command="{Binding OpenLocalDirCommand}" HorizontalAlignment="Left" Content="Открыть папку с данными"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <TextBlock Text="Andesite · Версия 1.0.0" Opacity="0.5" FontSize="12"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

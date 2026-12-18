@@ -1,0 +1,166 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AndesiteAvaloniaApp.Views.LocalMenuView"
+
+             xmlns:vm="using:AndesiteAvaloniaApp.ViewModels"
+             x:DataType="vm:LocalMenuViewModel"
+
+			 xmlns:i="using:Avalonia.Xaml.Interactivity"
+			 xmlns:ia="using:Avalonia.Xaml.Interactions.Core"
+             xmlns:help="using:AndesiteAvaloniaApp.Helpers"
+             >
+	<i:Interaction.Behaviors>
+		<ia:EventTriggerBehavior EventName="Loaded">
+			<ia:InvokeCommandAction Command="{Binding LoadMenuViewCommand}"/>
+		</ia:EventTriggerBehavior>
+	</i:Interaction.Behaviors>
+    
+	<Design.DataContext>
+		<vm:LocalMenuViewModel/>
+	</Design.DataContext>
+	 <Grid ClipToBounds="True">
+	  <Border HorizontalAlignment="Left" ZIndex="2">
+		  <DockPanel Name="MenuDockePanel" DockPanel.Dock="Left" Background="{DynamicResource Surface}" Width="{Binding MenuPanelWidth}">  
+      
+			<Border Classes="menu_part" DockPanel.Dock="Bottom">
+				<StackPanel>				
+
+					<StackPanel Classes="menu_button" >
+
+						  <i:Interaction.Behaviors>
+							  <ia:EventTriggerBehavior EventName="PointerPressed">
+								  <ia:InvokeCommandAction Command="{Binding OpenLogInCommand}"/>
+							  </ia:EventTriggerBehavior>
+						  </i:Interaction.Behaviors>
+					  
+						  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/person.svg"/>
+						  <TextBlock Text="Войти" IsVisible="{Binding IsOpen}"/>
+					  </StackPanel>
+
+					  <StackPanel Classes="menu_button" Name="Archive">
+
+						  <i:Interaction.Behaviors>
+							  <ia:EventTriggerBehavior EventName="PointerPressed">
+								  <ia:InvokeCommandAction Command="{Binding OpenWorkPageCommand}" CommandParameter="{Binding $parent[StackPanel].Name}"/>
+							  </ia:EventTriggerBehavior>
+						  </i:Interaction.Behaviors>
+					  
+						  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/archive.svg"/>
+						  <TextBlock Text="Архив" IsVisible="{Binding IsOpen}"/>
+					  </StackPanel>
+
+					  <StackPanel Classes="menu_button" Name="Trash">
+
+						  <i:Interaction.Behaviors>
+							  <ia:EventTriggerBehavior EventName="PointerPressed">
+								  <ia:InvokeCommandAction Command="{Binding OpenWorkPageCommand}" CommandParameter="{Binding $parent[StackPanel].Name}"/>
+							  </ia:EventTriggerBehavior>
+						  </i:Interaction.Behaviors>
+					  
+						  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/delete.svg"/>
+						  <TextBlock Text="Корзина" IsVisible="{Binding IsOpen}"/>
+					  </StackPanel>
+
+					  <StackPanel Classes="menu_button" Name="Setting">
+
+						  <i:Interaction.Behaviors>
+							  <ia:EventTriggerBehavior EventName="PointerPressed">
+								  <ia:InvokeCommandAction Command="{Binding OpenWorkPageCommand}" CommandParameter="{Binding $parent[StackPanel].Name}"/>
+							  </ia:EventTriggerBehavior>
+						  </i:Interaction.Behaviors>
+					  
+						  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/settings.svg"/>
+						  <TextBlock Text="Настройки" IsVisible="{Binding IsOpen}"/>
+					  </StackPanel>
+				  </StackPanel>
+			  </Border>
+
+			  <Border Classes="menu_part" DockPanel.Dock="Top">
+				  <DockPanel>
+					  <Button DockPanel.Dock="Left" Classes="burger" Command="{Binding ChangeMenuStateCommand}">
+						  <Image Source="{Binding MenuImage}" Width="50" Height="50"/>
+					  </Button>
+					  <TextBlock Classes="main_block" Text="АНДЕЗИТ" IsVisible="{Binding IsOpen}">
+						  <i:Interaction.Behaviors>
+							  <ia:EventTriggerBehavior EventName="PointerPressed">
+								  <ia:InvokeCommandAction Command="{Binding LoadMenuViewCommand}"/>
+							  </ia:EventTriggerBehavior>
+						  </i:Interaction.Behaviors>
+					  </TextBlock>
+				  </DockPanel>			  
+			  </Border>
+
+			  <DockPanel IsVisible="{Binding IsOpen}">
+				  <DockPanel IsVisible="{Binding IsMainPageOpen}">
+					  <TextBox Classes="menu" DockPanel.Dock="Top" Text="{Binding SearchNoteTitle}" PlaceholderText="Введите название...">
+						  <TextBox.InnerRightContent>
+							  <Button Command="{Binding SearchNoteCommand}"
+									  Background="Transparent" BorderThickness="0" Padding="4">
+								  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/search.svg" Width="25" Height="25"/>
+							  </Button>
+						  </TextBox.InnerRightContent>
+					  </TextBox>
+					  
+					  <Border Classes="category">
+						  <StackPanel>
+							  <DockPanel>
+								  <DockPanel DockPanel.Dock="Top">
+									  <Button DockPanel.Dock="Right" Width="30" Height="30" Command="{Binding RefreshCategoryFilterCommand}">
+										  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/refresh.svg" Width="30" Height="30"/>
+									  </Button>
+					  
+									  <TextBox Text="{Binding SearchCategoryName}" Classes="menu" DockPanel.Dock="Top" PlaceholderText="Название категории...">
+										  <TextBox.InnerRightContent>
+											  <Button Command="{Binding SelectNoteCategoryCommand}" Background="Transparent" BorderThickness="0" Padding="4">
+												  <help:SvgImage Source="avares://AndesiteAvaloniaApp/Assets/Icons/search.svg" Width="25" Height="25"/>
+											  </Button>
+										  </TextBox.InnerRightContent>
+									  </TextBox>
+								  </DockPanel>
+
+								  <ScrollViewer>
+									  <ItemsControl ItemsSource="{Binding FilteredCategory}">
+
+										  <i:Interaction.Behaviors>
+											  <ia:EventTriggerBehavior EventName="DataContextChanged">
+												  <ia:InvokeCommandAction Command="{Binding SelectNoteCategoryCommand}" PassEventArgsToCommand="True"/>
+											  </ia:EventTriggerBehavior>
+										  </i:Interaction.Behaviors>
+
+										  <ItemsControl.ItemTemplate>
+											  <DataTemplate>
+												  <StackPanel Orientation="Horizontal" Spacing="12" Margin="4,6" VerticalAlignment="Center">													  
+
+													  <CheckBox IsChecked="{Binding IsSelected}" VerticalAlignment="Center" Margin="0"/>
+
+													  <help:SvgImage Source="{Binding IconPath}" Width="20" Height="20" VerticalAlignment="Center"/>
+
+													  <TextBlock Text="{Binding Name}" FontSize="14" VerticalAlignment="Center"/>
+
+												  </StackPanel>
+											  </DataTemplate>
+										  </ItemsControl.ItemTemplate>
+									  </ItemsControl>
+								  </ScrollViewer>
+
+							  </DockPanel>
+						  </StackPanel>
+					  </Border>
+
+				  </DockPanel>
+			  </DockPanel>
+		  </DockPanel>
+	</Border>
+	<Border Classes="shadow" IsVisible="{Binding IsOpen}" ZIndex="1"/>
+	  <DockPanel>
+		  <TextBlock Width="60"/>
+		  <Border>
+			  <ContentControl Content="{Binding WorkPage}"/>
+		  </Border>
+	  </DockPanel>
+	</Grid>
+
+</UserControl>
